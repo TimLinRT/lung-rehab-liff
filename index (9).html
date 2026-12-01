@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>復健小幫手</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+:root{--bg:#F3F6F7;--card:#FFFFFF;--ink:#12303A;--muted:#5A6E75;--line:#DDE5E8;--pri:#1B6A86;--pri-dk:#124E63;--pri-soft:#E3F0F4;--warn:#B5541A;--warn-ink:#6B3410;--warn-soft:#FBEBDD;--good:#2F7D5B;--good-soft:#E4F1EA}
+body.staff{--pri:#2F6E5B;--pri-dk:#1F5B42;--pri-soft:#E4F1EA;--bg:#F2F5F3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--pri)}
+button,input,textarea,select{font:inherit;color:inherit}
+.num{font-family:'Manrope','Noto Sans TC',sans-serif}
+#app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;padding:20px 16px 110px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:22px}
+h2{margin:0;font-size:16px}
+.muted{color:var(--muted);font-size:13px}
+.card{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hero{background:var(--pri);color:#fff;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.hero p{margin:0;line-height:1.7}
+.pill{display:inline-flex;align-items:center;font-size:12px;padding:3px 9px;border-radius:9px;background:var(--pri-soft);color:var(--pri-dk)}
+.pill.warn{background:var(--warn-soft);color:#8A3E10;font-weight:700}
+.pill.good{background:var(--good-soft);color:#1F5B42;font-weight:700}
+.banner{background:var(--warn-soft);color:var(--warn-ink);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6;border:0;text-align:left;width:100%;cursor:pointer}
+.btn{min-height:48px;border:0;border-radius:24px;background:var(--pri);color:#fff;font-weight:700;font-size:16px;padding:0 20px;cursor:pointer}
+.btn.light{background:#fff;color:var(--pri-dk)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.warn{background:var(--warn)}
+.btn:disabled{opacity:.55}
+.btn.sm{min-height:40px;font-size:14px;padding:0 14px}
+.input{height:46px;border:1px solid #C9D6DA;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;width:100%}
+textarea.input{height:auto;padding:10px 14px;line-height:1.6;resize:vertical}
+label.lb{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+.big{font-size:30px;font-weight:800;line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #C9D6DA;background:#fff;cursor:pointer;font-size:14px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+.list{display:flex;flex-direction:column}
+.list>.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEF2F3}
+.list>.li:first-child{border-top:0}
+.case{background:#fff;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;border:0;width:100%;text-align:left;cursor:pointer}
+.bar-wrap{height:10px;border-radius:5px;background:#E3EAEC;overflow:hidden}
+.bar{height:100%;border-radius:5px;background:var(--pri)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:130px}
+.chart .col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.chart .b{width:100%;border-radius:6px 6px 3px 3px;background:#A9C9D4}
+.chart .col:last-child .b{background:var(--pri)}
+.stages{display:flex;list-style:none;margin:0;padding:0}
+.stages li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:11px;color:var(--muted);line-height:1.3}
+.dot{width:28px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#fff;border:2px solid #C9D6DA;color:var(--muted)}
+.stages .done .dot{background:var(--good);border-color:var(--good);color:#fff}
+.stages .now{color:var(--pri-dk);font-weight:700}
+.stages .now .dot{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 0 0 4px var(--pri-soft)}
+.msgs{display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;flex-direction:column;gap:4px;max-width:82%;align-self:flex-start;align-items:flex-start}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.msg p{margin:0;padding:10px 14px;background:#fff;border-radius:16px 16px 16px 4px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.msg.me p{background:var(--pri);color:#fff;border-radius:16px 16px 4px 16px}
+.composer{position:sticky;bottom:64px;background:var(--bg);padding:8px 0;display:flex;gap:8px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 4px calc(10px + env(safe-area-inset-bottom))}
+nav.tabs .in{display:flex;width:100%;max-width:520px}
+nav.tabs button{flex:1;background:none;border:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--muted);cursor:pointer}
+nav.tabs button.on{color:var(--pri);font-weight:700}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:70vh;padding:24px}
+.ok-ring{width:56px;height:56px;border-radius:28px;background:var(--good);color:#fff;display:flex;align-items:center;justify-content:center}
+.err{background:#FDECEC;color:#8A1C1C;border-radius:12px;padding:10px 14px;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.link{background:none;border:0;color:var(--pri);font-weight:700;font-size:14px;min-height:44px;cursor:pointer;padding:0 4px}
+.back{width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-left:-10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div id="app"><div class="center"><p class="muted">載入中…</p></div></div>
+
+<script src="config.js"></script>
+<script>
+/* 設定值放在 config.js（LIFF ID、後端網址）；換帳號或重新部署只改 config.js */
+const CONFIG = window.LIFF_CONFIG || { LIFF_ID: '請填入LIFF_ID', API_URL: '請填入Apps Script網址' };
+
+const S = { me: null, mode: null, pid: null, tab: 'home', data: null, staff: null, staffTab: 'today', view: 'list', result: null, msg: '' };
+const app = document.getElementById('app');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ICON = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  chart: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  card: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3 2.2 3.5 5"/>',
+  back: '<path d="M15 6l-6 6 6 6"/>',
+  check: '<path d="M5 12l5 5 9-10"/>',
+  send: '<path d="M4 12l16-8-6 16-3-7z"/>',
+  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
+  grid: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M9 9v12M15 9v12M8 2v4M16 2v4"/>',
+  clip: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>'
+};
+const ic = (n, s = 22, w = 1.8) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+
+/* ---------- 啟動 ---------- */
+async function start() {
+  try {
+    if (CONFIG.LIFF_ID.startsWith('請') || CONFIG.API_URL.startsWith('請')) {
+      throw new Error('尚未設定：請在 config.js 填入 LIFF_ID 與 API_URL');
+    }
+    await liff.init({ liffId: CONFIG.LIFF_ID });
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    S.me = await api('me');
+    decide();
+  } catch (e) { fatal(e); }
+}
+
+function decide() {
+  const m = S.me;
+  if (m.isStaff && S.mode !== 'family') { S.mode = 'staff'; return loadStaff(); }
+  if (m.patients.length) { S.mode = 'family'; S.pid = S.pid || m.patients[0].id; return loadPatient(); }
+  if (m.isStaff) { S.mode = 'staff'; return loadStaff(); }
+  renderBind();
+}
+
+async function api(action, data = {}) {
+  const res = await fetch(CONFIG.API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action, idToken: liff.getIDToken() }, data))
+  });
+  const j = await res.json();
+  if (!j.ok) {
+    if (/登入驗證失敗|未登入/.test(j.error)) { liff.logout(); liff.login({ redirectUri: location.href }); }
+    throw new Error(j.error);
+  }
+  return j.data;
+}
+
+function fatal(e) {
+  document.body.className = '';
+  app.innerHTML = `<div class="center"><h1>暫時無法開啟</h1><p class="err">${esc(e.message || e)}</p>
+    <button class="btn" data-act="reload">重新整理</button></div>`;
+}
+
+async function withBusy(btn, fn) {
+  const old = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = '處理中…'; }
+  try { return await fn(); }
+  catch (e) { toastErr(e); }
+  finally { if (btn && btn.isConnected) { btn.disabled = false; btn.innerHTML = old; } }
+}
+
+function toastErr(e) {
+  const box = document.getElementById('err');
+  if (box) { box.textContent = e.message || String(e); box.hidden = false; box.scrollIntoView({ block: 'center' }); }
+  else alert(e.message || e);
+}
+
+/* ---------- 綁定 ---------- */
+function inviteFromUrl() {
+  const q = new URLSearchParams(location.search);
+  let c = q.get('code') || '';
+  if (!c && q.get('liff.state')) { try { c = new URLSearchParams(decodeURIComponent(q.get('liff.state')).replace(/^[^?]*\?/, '')).get('code') || ''; } catch (e) { c = ''; } }
+  return c.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+}
+function renderBind() {
+  document.body.className = '';
+  app.innerHTML = `<main>
+    <h1>歡迎使用復健小幫手</h1>
+    <p class="muted" style="font-size:15px;line-height:1.7">請輸入院方提供的邀請碼。家屬、復健老師都用這裡綁定，綁定後會自動顯示你的頁面。</p>
+    <div class="card">
+      <div><label class="lb" for="code">邀請碼</label>
+      <input class="input num" id="code" autocomplete="off" autocapitalize="characters" placeholder="例如 F7K3QX" value="${esc(inviteFromUrl())}"></div>
+      <div><label class="lb" for="rel">您和病人的關係（家屬必填，例如 兒子、太太、看護）</label>
+      <input class="input" id="rel" maxlength="10" placeholder="老師不用填"></div>
+      <p id="err" class="err" hidden></p>
+      <button class="btn" data-act="bind">完成綁定</button>
+    </div>
+    <p class="muted">沒有邀請碼？請洽護理站或復健老師。</p>
+  </main>`;
+}
+
+/* ---------- 家屬端 ---------- */
+async function loadPatient() {
+  document.body.className = '';
+  if (!S.data || S.data.patient.id !== S.pid) app.innerHTML = '<div class="center"><p class="muted">載入中…</p></div>';
+  try { S.data = await api('patient', { patientId: S.pid }); renderFamily(); }
+  catch (e) { fatal(e); }
+}
+
+function renderFamily() {
+  const d = S.data, p = d.patient;
+  if (p.intake) {
+    const sw = S.me.patients.length > 1 ? `<select id="pick" class="input" style="height:40px;width:auto" data-change="pick" aria-label="切換病人">${S.me.patients.map((x) => `<option value="${esc(x.id)}" ${x.id === S.pid ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>` : (S.me.isStaff ? `<button class="link" data-act="toStaff">切換到老師頁</button>` : '');
+    const step = { '待評估': 0, '待主治確認': 1, '待開案': 2, '待繳費': 2 }[p.flow] || 0;
+    app.innerHTML = `<main><div class="top"><div><span class="muted">${esc(p.ward)} · ${esc(p.bed)}</span><h1>${esc(p.name)} 的復健</h1></div>${sw}</div>
+      ${p.flow === '待繳費' ? `<section class="hero"><h2>評估完成：${esc(GROUP_LABEL[p.group] || '')}</h2><p>治療團隊已和主治醫師確認復健計畫。完成繳費、專案經理確認入帳後，就會正式開始療程。</p></section>` : '<section class="hero"><h2>目前在初次評估階段</h2><p>呼吸治療師與復健治療師會在收案後 72 小時內完成評估，向主治醫師報告後確認復健計畫，再通知您開案與繳費。</p></section>'}
+      ${feeCard(S.data.fee)}
+      <section class="card"><ol class="stages">${['初次評估', '主治醫師確認', '開案與繳費'].map((t, i) => `<li class="${i < step ? 'done' : i === step ? 'now' : ''}"><span class="dot num">${i < step ? '✓' : i + 1}</span>${t}</li>`).join('')}</ol></section>
+      <p class="muted">有任何問題，請洽護理站或專案經理。</p></main>`;
+    return;
+  }
+  const switcher = S.me.patients.length > 1
+    ? `<label class="sr" for="pick">切換病人</label><select id="pick" class="input" style="height:40px;width:auto" data-change="pick">${S.me.patients.map((x) => `<option value="${esc(x.id)}" ${x.id === S.pid ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`
+    : (S.me.isStaff ? `<button class="link" data-act="toStaff">切換到老師頁</button>` : '');
+  const head = `<div class="top"><div><span class="muted">${esc(p.ward)} · ${esc(p.bed)}</span><h1>${esc(p.name)} 的復健</h1></div>${switcher}</div>`;
+  const body = { home: famHome, progress: famProgress, chat: famChat, meet: famMeet, pay: famPay }[S.tab]();
+  const tabs = [['home', '首頁', 'home'], ['progress', '進度', 'chart'], ['chat', '溝通', 'chat']];
+  if (d.meeting && d.meeting.eligible) tabs.push(['meet', '座談', 'cal']);
+  tabs.push(['pay', '堂數繳費', 'card']);
+  app.innerHTML = `<main>${head}${body}</main>${nav(tabs, S.tab, 'tab')}`;
+  if (S.tab === 'chat') window.scrollTo(0, document.body.scrollHeight);
+}
+
+function payBanner() {
+  const f = S.data.fee; if (!f) return '';
+  return `<button class="banner" data-act="tab" data-v="pay"><strong>${f.status === '待確認' ? '繳費確認中：' : '繳費通知：'}</strong>${esc(f.kind)}費用 NT$ ${money(f.amount)}${f.status === '待確認' ? '，已收到您的回報' : f.due ? `，請於 ${esc(md(f.due))} 前繳費並回報` : ''}。 ›</button>`;
+}
+
+function famHome() {
+  const d = S.data, p = d.patient, last = d.logs[0];
+  const lastSbt = d.chart.length ? d.chart[d.chart.length - 1].v : null;
+  const hero = last
+    ? `<section class="hero"><div class="between"><h2>最近一次復健</h2><span class="num" style="font-size:13px;opacity:.9">${esc(last.date)}</span></div>
+        <span style="font-size:14px;opacity:.95">復健老師 ${esc(last.teacher)}</span>
+        <p>${esc(last.note || '（老師未留言）')}</p>
+        <button class="btn light sm" style="align-self:flex-start" data-act="tab" data-v="progress">看完整紀錄</button></section>`
+    : `<section class="hero"><h2>還沒有上課紀錄</h2><p>老師填寫第一堂紀錄後會顯示在這裡。</p></section>`;
+  const next = d.next ? `<div class="card"><h2 style="font-size:15px">下次復健</h2><span>${esc(d.next.date.slice(5).replace('-', '/'))} ${esc(d.next.time)}</span></div>` : '';
+  return `${payBanner()}${hero}
+    <div class="grid2">
+      <button class="card" style="border:0;text-align:left;cursor:pointer" data-act="tab" data-v="pay"><span class="muted">剩餘堂數</span>
+        <span><span class="num big" style="color:${p.remaining <= d.payment.threshold ? 'var(--warn)' : 'var(--ink)'}">${p.remaining}</span> / ${p.total} 堂</span></button>
+      <button class="card" style="border:0;text-align:left;cursor:pointer" data-act="tab" data-v="progress"><span class="muted">最近自行呼吸</span>
+        <span><span class="num big">${lastSbt === null ? '—' : lastSbt}</span> 小時</span></button>
+    </div>
+    <div class="card"><div class="between"><h2 style="font-size:15px">目前階段</h2><span class="pill">${esc(p.stage || '—')}</span></div></div>
+    ${meetHomeCard()}
+    ${next}
+    ${famSchedCard()}
+    ${(() => { const fs = d.family || []; if (!fs.length) return ''; const wk = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10); const nw = fs.filter((f) => !f.me && f.date >= wk);
+      return `<div class="card" style="gap:6px"><div class="between"><h2 style="font-size:15px">一起關心的家屬</h2><span class="muted">${fs.length} 位</span></div>
+        ${nw.map((f) => `<span class="pill good" style="align-self:flex-start">${esc(f.name)}（${esc(f.rel)}）${esc(md(f.date))} 已加入</span>`).join('')}
+        <span style="font-size:14px">${fs.map((f) => esc(f.name) + '（' + esc(f.rel || '—') + '）').join('、')}</span><span class="muted" style="font-size:12px">如有不認識的家屬，請立即聯絡專案經理。</span></div>`; })()}`;
+}
+
+/* ---------- 家屬座談 ---------- */
+const fmtSlot = (date, time, dow) => `${date.slice(5).replace('-', '/')}（${dow || '一二三四五六日'[(new Date(date + 'T00:00:00').getDay() + 6) % 7]}）${time}`;
+
+function meetHomeCard() {
+  const m = S.data.meeting;
+  if (!m || !m.eligible) return '';
+  if (m.firstPending && !m.next) return `<button class="banner" style="background:var(--pri-soft);color:var(--pri-dk)" data-act="tab" data-v="meet">
+    <strong>請預約初次座談：</strong>治療團隊會說明評估結果、組別與復健目標，和您一起確認治療計畫。 ›</button>`;
+  if (m.next) return `<button class="card" style="border:0;text-align:left;cursor:pointer" data-act="tab" data-v="meet">
+    <div class="between"><h2 style="font-size:15px">下次家屬座談${m.next.first ? '（初次）' : ''}</h2><span class="pill good">已預約</span></div>
+    <span class="num" style="font-size:18px;font-weight:700">${esc(fmtSlot(m.next.date, m.next.time))}</span></button>`;
+  if (m.usedThisMonth < m.quota) return `<button class="banner" style="background:var(--pri-soft);color:var(--pri-dk)" data-act="tab" data-v="meet">
+    <strong>本月家屬座談尚未預約：</strong>每月可和治療團隊面談 ${m.quota} 次，點這裡選時段。 ›</button>`;
+  return '';
+}
+
+function famMeet() {
+  const M = S.meet;
+  if (!M || M.pid !== S.pid) return '<p class="muted">載入座談時段中…</p>';
+  if (!M.eligible) return `<section class="card"><h2>家屬座談</h2><p class="muted" style="margin:0">目前方案不含家屬座談，如需安排請聯絡管理者。</p></section>`;
+  const nowD = new Date(), thisMonth = nowD.getFullYear() + '-' + String(nowD.getMonth() + 1).padStart(2, '0');
+  const up = M.mine.filter((x) => x.upcoming);
+  const past = M.mine.filter((x) => !x.upcoming);
+  const byDate = {};
+  M.slots.forEach((x) => { (byDate[x.date] = byDate[x.date] || []).push(x); });
+  const full = (month) => !M.firstPending && (M.used[month] || 0) >= M.quota;
+  const sel = S.meetPick;
+  return `<section class="card"><div class="between"><h2>家屬座談</h2><span class="muted">每場 ${M.minutes} 分鐘</span></div>
+      <p class="muted" style="margin:0;line-height:1.6">${esc(M.plan)}每月可和治療團隊面談 ${M.quota} 次，討論復健進度、出院與居家照顧。地點：${esc(M.location || '另行通知')}</p>
+      <div class="row" style="gap:6px;flex-wrap:wrap">${M.firstPending ? '<span class="pill warn">下一場預約為「初次座談」，不佔每月名額</span>' : `<span class="pill ${full(thisMonth) ? 'good' : ''}">本月已預約 ${M.used[thisMonth] || 0} / ${M.quota}</span>`}</div></section>
+    ${up.map((x) => `<section class="card" style="background:var(--pri-soft)">
+      <div class="between"><h2>已預約${x.first ? '・初次座談' : ''}</h2><span class="pill good">${esc(x.by)}</span></div>
+      <span class="num" style="font-size:20px;font-weight:800">${esc(fmtSlot(x.date, x.time, x.dow))}</span>
+      ${x.topic ? `<span class="muted">想討論：${esc(x.topic)}</span>` : ''}
+      ${x.canCancel ? `<button class="btn ghost sm" style="align-self:flex-start" data-act="cancelMeet" data-id="${esc(x.id)}">${S.meetCancel === x.id ? '確定取消這場座談' : '取消預約'}</button>`
+        : `<span class="muted">開始前 ${M.cancelHours} 小時內如需改期，請直接聯絡管理者。</span>`}</section>`).join('')}
+    <h2 style="margin-top:4px">選擇時段</h2>
+    <p id="err" class="err" hidden></p>
+    ${Object.keys(byDate).length ? Object.keys(byDate).map((d) => {
+      const month = d.slice(0, 7), blocked = full(month);
+      return `<section class="card" style="gap:8px"><div class="between"><strong class="num">${esc(fmtSlot(d, '', byDate[d][0].dow))}</strong>${blocked ? `<span class="muted">${Number(month.slice(5))} 月已預約</span>` : ''}</div>
+        <div class="chips">${byDate[d].map((x) => {
+          const on = sel && sel.date === x.date && sel.time === x.time;
+          const dis = x.mine || !x.available || blocked;
+          return `<button class="chip ${on ? 'on' : ''}" aria-pressed="${on}" ${dis ? 'disabled style="opacity:.45;cursor:default"' : ''} data-act="pickSlot" data-date="${x.date}" data-time="${x.time}" data-dow="${x.dow}">
+            <span class="num">${esc(x.time)}</span>${x.mine ? ' 您的預約' : (!x.available ? ' 已額滿' : '')}${x.special && x.available ? ' ・加開' : ''}</button>`;
+        }).join('')}</div></section>`;
+    }).join('') : '<p class="muted">目前沒有開放的時段，請稍後再看或聯絡管理者。</p>'}
+    ${sel ? `<section class="card" style="position:sticky;bottom:72px;box-shadow:0 6px 20px rgba(0,0,0,.12)">
+      <h2>確認預約 ${esc(fmtSlot(sel.date, sel.time, sel.dow))}</h2>
+      <label class="lb" for="topic">想和治療團隊討論的事（選填）</label>
+      <textarea class="input" id="topic" rows="2" maxlength="200" placeholder="例如 出院後的居家照顧、呼吸器使用"></textarea>
+      <button class="btn" data-act="bookMeet">確認預約</button></section>` : ''}
+    ${past.length ? `<section class="card"><h2>過去的座談</h2><div class="list">${past.map((x) => `<div class="li"><span class="num">${esc(fmtSlot(x.date, x.time, x.dow))}</span><span class="muted">${esc(x.by)}</span></div>`).join('')}</div></section>` : ''}`;
+}
+
+async function loadMeet() {
+  try {
+    const m = await api('meetings', { patientId: S.pid });
+    S.meet = Object.assign({ pid: S.pid }, m);
+  } catch (e) { S.meet = null; toastErr(e); }
+  if (S.tab === 'meet') renderFamily();
+}
+
+function famProgress() {
+  return stageCard() + chartCard() + `<h2 style="margin-top:4px">上課紀錄</h2>` + logList(S.data.logs);
+}
+
+function stageCard() {
+  const d = S.data, cur = d.stages.indexOf(d.patient.stage);
+  return `<section class="card"><h2>目前階段</h2><ol class="stages">${d.stages.map((s, i) =>
+    `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}"><span class="dot num">${i < cur ? '✓' : i + 1}</span>${esc(s)}</li>`).join('')}</ol>
+    <p class="muted" style="margin:0;line-height:1.6">階段由治療團隊評估後更新。</p></section>`;
+}
+
+function chartCard() {
+  const c = S.data.chart;
+  if (!c.length) return '';
+  const max = Math.max(5, ...c.map((x) => x.v));
+  return `<section class="card"><div class="between"><h2>每日自行呼吸時間</h2><span class="muted">小時</span></div>
+    <div class="chart" role="img" aria-label="近 ${c.length} 次紀錄的自行呼吸時間，最近一次 ${c[c.length - 1].v} 小時">${c.map((x) =>
+      `<div class="col"><span class="num" style="font-size:11px;font-weight:700">${x.v}</span><div class="b" style="height:${Math.max(4, x.v / max * 100)}%"></div><span class="muted" style="font-size:11px">${esc(x.d)}</span></div>`).join('')}</div></section>`;
+}
+
+function logList(logs) {
+  if (!logs.length) return '<p class="muted">尚無紀錄。</p>';
+  return logs.map((l) => `<article class="card">
+    <div class="between"><strong class="num">${esc(l.date)}</strong><span class="muted">${esc(l.teacher)}</span></div>
+    <div class="chips" style="gap:6px">${l.items.map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</div>
+    <div class="row" style="flex-wrap:wrap;gap:14px;font-size:13px">
+      ${l.spo2 !== '' ? `<span>血氧 <strong class="num">${esc(l.spo2)}</strong>%</span>` : ''}
+      ${l.hr !== '' ? `<span>心率 <strong class="num">${esc(l.hr)}</strong></span>` : ''}
+      ${l.sbt !== '' ? `<span>自行呼吸 <strong class="num">${esc(l.sbt)}</strong> 小時</span>` : ''}
+      ${l.coop ? `<span>配合度 <strong>${esc(l.coop)}</strong></span>` : ''}
+    </div>
+    ${l.note ? `<p style="margin:0;background:var(--bg);border-radius:10px;padding:10px 12px;line-height:1.6;white-space:pre-wrap">${esc(l.note)}</p>` : ''}
+  </article>`).join('');
+}
+
+function famChat() { return chatBlock('family'); }
+
+function chatBlock(as) {
+  const m = S.data.messages;
+  return `<p class="muted" style="margin:0">留言會通知${as === 'family' ? '負責的復健老師' : '已綁定的家屬'}。緊急狀況請直接聯絡護理站。</p>
+    <div class="msgs">${m.length ? m.map((x) => `<div class="msg ${x.mine ? 'me' : ''}"><span class="muted" style="font-size:11px">${esc(x.name)}（${esc(x.role)}）· ${esc(x.time)}</span><p>${esc(x.text)}</p></div>`).join('') : '<p class="muted">還沒有留言。</p>'}</div>
+    <p id="err" class="err" hidden></p>
+    <div class="composer"><label class="sr" for="msg">輸入留言</label>
+      <input class="input" id="msg" maxlength="500" placeholder="輸入留言…" style="border-radius:23px">
+      <button class="btn" style="width:46px;min-height:46px;padding:0;flex-shrink:0" aria-label="送出" data-act="send" data-as="${as}">${ic('send', 20, 2)}</button></div>`;
+}
+
+function famPay() {
+  const d = S.data, p = d.patient, pay = d.payment;
+  const pct = p.total ? Math.round((p.total - p.remaining) / p.total * 100) : 0;
+  const low = false;
+  const pending = pay.records.find((r) => r.status !== '已入帳');
+  return `<section class="card">
+      <div class="between"><h2>本期課程</h2><span class="muted">${p.plan ? esc(p.plan) + ' · ' : ''}共 ${p.total} 堂</span></div>
+      <div class="row" style="align-items:baseline;gap:6px"><span class="muted">剩餘</span><span class="num" style="font-size:40px;font-weight:800;line-height:1;color:${low ? 'var(--warn)' : 'var(--ink)'}">${p.remaining}</span><span>堂</span></div>
+      <div class="bar-wrap" role="img" aria-label="已上 ${p.total - p.remaining} 堂"><div class="bar" style="width:${pct}%"></div></div>
+      <span class="muted">老師每次填寫上課紀錄後自動扣堂。</span></section>
+    ${feeCard(d.fee)}
+    ${false ? `<section class="card" style="background:var(--warn-soft);color:var(--warn-ink)">
+      <div class="row">${ic('alert', 22, 2)}<h2>請準備續繳下一期</h2></div>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px">
+        ${pay.amount ? `<span>金額</span><strong>NT$ ${esc(pay.amount)}</strong>` : ''}
+        ${pay.due ? `<span>繳費期限</span><strong>${esc(pay.due)}</strong>` : ''}
+        <span>匯款資訊</span><strong>${esc(pay.info)}</strong>
+        <span>現場繳費</span><strong>${esc(pay.cash)}</strong>
+      </div>
+      ${pending ? `<p style="margin:0;background:#fff;border-radius:12px;padding:12px 14px;color:#1F5B42;line-height:1.6"><strong>已回報（後五碼 ${esc(pending.last5)}）</strong>，確認入帳後會通知您。</p>`
+        : `<div><label class="lb" for="last5" style="color:var(--warn-ink)">已匯款？填寫帳號後五碼回報</label>
+        <div class="row"><input class="input num" id="last5" inputmode="numeric" maxlength="5" placeholder="後五碼" style="flex:1">
+        <button class="btn warn" style="border-radius:12px" data-act="reportPay">回報</button></div></div>`}
+      <p id="err" class="err" hidden></p></section>` : ''}
+    <section class="card"><h2>繳費紀錄</h2><div class="list">${pay.records.length ? pay.records.map((r) =>
+      `<div class="li"><div><div>${r.amount ? 'NT$ ' + esc(r.amount) : '匯款回報'} · 後五碼 <span class="num">${esc(r.last5)}</span></div><span class="muted num">${esc(r.time)}</span></div>
+       <span class="pill ${r.status === '已入帳' ? 'good' : 'warn'}">${esc(r.status)}</span></div>`).join('') : '<p class="muted" style="margin:0">尚無紀錄</p>'}</div></section>`;
+}
+
+/* ---------- 老師端 ---------- */
+async function loadStaff() {
+  document.body.className = 'staff';
+  S.view = 'list';
+  app.innerHTML = '<div class="center"><p class="muted">載入中…</p></div>';
+  try { S.staff = await api('staffHome'); renderStaff(); }
+  catch (e) { fatal(e); }
+}
+
+function staffTabs(st) {
+  return st.isAdmin ? [['today', '今日個案', 'cal'], ['intake', '收案', 'clip'], ['sched', '課表', 'grid'], ['acct', '帳務', 'card'], ['progress', '個案進度', 'chart']] : [['today', '今日個案', 'cal'], ['sched', '課表', 'grid'], ['all', '我的個案', 'users']];
+}
+
+function renderStaff() {
+  const st = S.staff;
+  if (S.staffTab === 'progress') {
+    if (!S.prog) { app.innerHTML = '<div class="center"><p class="muted">載入個案進度中…</p></div>'; loadProgress(); return; }
+    return renderAdminProgress();
+  }
+  if (S.staffTab === 'sched') {
+    if (!S.sched) { app.innerHTML = '<div class="center"><p class="muted">載入課表中…</p></div>'; loadSched(); return; }
+    return renderSched();
+  }
+  if (S.staffTab === 'acct') {
+    if (!S.staff.isAdmin) { S.staffTab = 'today'; return renderStaff(); }
+    if (!S.acct) { app.innerHTML = '<div class="center"><p class="muted">載入帳務中…</p></div>'; loadAcct(); return; }
+    return renderAcct();
+  }
+  if (S.staffTab === 'intake') {
+    if (!S.intake) { app.innerHTML = '<div class="center"><p class="muted">載入收案中…</p></div>'; loadIntake(); return; }
+    return renderIntake();
+  }
+  const list = S.staffTab === 'today' ? st.today : st.patients;
+  const today = new Date().toLocaleDateString('zh-TW', { month: 'long', day: 'numeric', weekday: 'short' });
+  const done = st.today.filter((x) => x.done).length;
+  const famSwitch = S.me.patients.length ? `<button class="link" data-act="toFamily">切換到家屬頁</button>` : '';
+  app.innerHTML = `<main>
+    <div class="top"><div><span class="muted">${esc(today)} · ${st.isAdmin ? '管理者' : '老師'} ${esc(st.name)}</span><h1>${S.staffTab === 'today' ? '今日個案' : (st.isAdmin ? '全部病人' : '我的個案')}</h1></div>${famSwitch}</div>
+    ${S.staffTab === 'today' ? `<div class="grid3">
+      <div class="card" style="padding:12px;gap:2px"><span class="muted" style="font-size:12px">今日排課</span><span class="num" style="font-size:24px;font-weight:800">${st.today.length}</span></div>
+      <div class="card" style="padding:12px;gap:2px"><span class="muted" style="font-size:12px">本週實作</span><span><span class="num" style="font-size:24px;font-weight:800;color:var(--pri)">${st.week ? st.week.done : done}</span>${st.week ? `<span class="num muted"> / ${st.week.planned}</span>` : ''}</span></div>
+      <div class="card" style="padding:12px;gap:2px"><span class="muted" style="font-size:12px">堂數偏低</span><span class="num" style="font-size:24px;font-weight:800;color:var(--warn)">${st.today.filter((x) => x.low).length}</span></div>
+    </div>` : ''}
+    ${msgBox()}${S.staffTab === 'today' && !st.isAdmin ? evalTodoCards(st.evals) : ''}
+    ${S.staffTab === 'today' && st.meetings && st.meetings.length ? `<section class="card" style="gap:6px"><h2>近期家屬座談</h2><div class="list">${st.meetings.slice(0, 6).map((m) =>
+      `<div class="li" style="align-items:flex-start"><div><strong>${esc(m.patient)}</strong> <span class="muted">${esc(m.by)}</span>${m.topic ? `<div class="muted">想討論：${esc(m.topic)}</div>` : ''}</div><span class="num" style="white-space:nowrap">${esc(m.date.slice(5).replace('-', '/'))}（${esc(m.dow)}）${esc(m.time)}</span></div>`).join('')}</div></section>` : ''}
+    ${list.length ? list.map(caseCard).join('') : `<p class="muted">${S.staffTab === 'today' ? '今天沒有排課。課表在「課表」分頁；臨時加課可以到「我的個案」直接填寫。' : '目前沒有分配給你的病人。'}</p>`}
+  </main>${nav(staffTabs(st), S.staffTab, 'staffTab')}`;
+}
+
+/* ---------- 管理者：個案進度與結案 ---------- */
+async function loadProgress() {
+  try { S.prog = await api('adminProgress'); } catch (e) { return fatal(e); }
+  if (S.staffTab === 'progress' && S.view !== 'progressDetail') renderAdminProgress();
+}
+
+const pct = (r) => r === null || r === undefined ? '—' : Math.round(r * 100) + '%';
+
+function sparkline(vals) {
+  if (!vals || vals.length < 2) return '';
+  const max = Math.max(4, ...vals), w = 84, h = 26;
+  const pts = vals.map((v, i) => `${(i / (vals.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 2 - v / max * (h - 4)).toFixed(1)}`).join(' ');
+  const last = pts.split(' ').pop().split(',');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="自行呼吸時數趨勢，最近 ${vals[vals.length - 1]} 小時"><polyline points="${pts}" fill="none" stroke="var(--pri)" stroke-width="1.6"/><circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="var(--pri)"/></svg>`;
+}
+
+function stageDots(idx) {
+  return `<span style="display:inline-flex;gap:3px;vertical-align:middle" aria-hidden="true">${[0, 1, 2, 3, 4].map((i) => `<i style="width:14px;height:6px;border-radius:3px;background:${i <= idx ? 'var(--pri)' : 'var(--line)'}"></i>`).join('')}</span>`;
+}
+
+function renderAdminProgress() {
+  const P = S.prog, sm = P.summary, showClosed = S.progFilter === 'closed';
+  const famSwitch = S.me.patients.length ? `<button class="link" data-act="toFamily">切換到家屬頁</button>` : '';
+  const kpi = (label, val, sub, color) => `<div class="card" style="padding:12px;gap:2px"><span class="muted" style="font-size:12px">${label}</span><span class="num" style="font-size:22px;font-weight:800;color:${color || 'var(--ink)'}">${val}</span>${sub ? `<span class="muted" style="font-size:11px">${sub}</span>` : ''}</div>`;
+  const openList = P.open.map((c) => `<button class="case" data-act="openProgress" data-id="${esc(c.id)}" style="flex-direction:column;align-items:stretch;gap:8px">
+      <div class="between" style="align-items:center"><strong style="font-size:15px">${esc(c.name)} <span class="muted" style="font-weight:400">${esc(c.ward)} ${esc(c.bed)}</span></strong>${sparkline(c.sbt)}</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap">${stageDots(c.stageIdx)}${c.group ? `<span class="pill ${c.group === 'B' ? 'warn' : 'good'}">${esc(c.group)} 組</span>` : ''}<span class="pill">${esc(c.stage || '未填階段')}</span>
+        ${c.days ? `<span class="muted" style="font-size:12px">在案 ${c.days} 天</span>` : ''}
+        ${c.weekPlan ? `<span class="pill ${c.weekDone >= c.weekPlan ? 'good' : ''}">本週 ${c.weekDone}/${c.weekPlan}</span>` : ''}
+        ${c.low ? `<span class="pill warn">剩 ${c.remaining} 堂</span>` : ''}</div>
+      <span class="muted" style="font-size:12px">${c.teachers.length ? esc(c.teachers.join('、')) : '尚未派案'}${c.lastDate ? ' · 最近上課 ' + esc(c.lastDate.slice(5).replace('-', '/')) : ''}${c.sbt.length ? ' · 自行呼吸 ' + c.sbt[c.sbt.length - 1] + ' 小時' : ''}</span>
+    </button>`).join('') || '<p class="muted">目前沒有進行中的個案。</p>';
+  const closedList = P.closed.length ? `<section class="card"><div class="list">${P.closed.map((c) => `<div class="li"><div><strong>${esc(c.name)}</strong><div class="muted">${esc(c.closeDate.replace(/-/g, '/'))}${c.days ? ' · 在案 ' + c.days + ' 天' : ''}</div></div><span class="pill ${c.success ? 'good' : 'warn'}">${esc(c.reason)}</span></div>`).join('')}</div></section>` : '<p class="muted">還沒有結案的個案。</p>';
+  app.innerHTML = `<main>
+    <div class="top"><div><span class="muted">管理者</span><h1>個案進度</h1></div>${famSwitch}</div>
+    <div class="grid2">
+      ${kpi('進行中個案', sm.active)}
+      ${kpi('本月結案', sm.month.closed, `成功 ${sm.month.success}・轉出 ${sm.month.transfer}`)}
+      ${kpi('本月脫離率', pct(sm.month.rate), `成功脫離 ${sm.month.success} 人／目標 ${sm.target}`, 'var(--good)')}
+      ${kpi('近 6 個月脫離率', pct(sm.six.rate), `成功 ${sm.six.success}／結案 ${sm.six.closed}`)}
+    </div>
+    <p class="muted" style="margin:0">脫離率＝成功結案 ÷ 全部結案；成功＝${esc(P.successReasons.join('、'))}。</p>
+    <div class="grid2" style="gap:6px;background:var(--line);padding:4px;border-radius:12px">
+      <button class="chip ${showClosed ? '' : 'on'}" style="border-radius:9px" data-act="progFilter" data-v="open">進行中 ${P.open.length}</button>
+      <button class="chip ${showClosed ? 'on' : ''}" style="border-radius:9px" data-act="progFilter" data-v="closed">已結案 ${P.closed.length}</button>
+    </div>
+    ${showClosed ? closedList : openList}
+  </main>${nav(staffTabs(S.staff), 'progress', 'staffTab')}`;
+}
+
+async function openProgress(id) {
+  S.pid = id; S.view = 'progressDetail'; S.closePick = null; S.closeConfirm = false;
+  app.innerHTML = '<div class="center"><p class="muted">載入中…</p></div>';
+  try { S.data = await api('patient', { patientId: id }); renderProgressDetail(); window.scrollTo(0, 0); }
+  catch (e) { fatal(e); }
+}
+
+function renderProgressDetail() {
+  const d = S.data, p = d.patient, c = (S.prog.open.concat(S.prog.closed)).find((x) => x.id === p.id) || {};
+  const closed = ['出院', '已結案', '結案'].indexOf(p.status) >= 0;
+  app.innerHTML = `<main>
+    <div class="row"><button class="back" aria-label="返回" data-act="backProgress">${ic('back', 22, 2)}</button><h1 style="font-size:19px">${esc(p.name)}</h1></div>
+    <section class="card" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap">
+      <span class="muted">${esc(p.ward)} · ${esc(p.bed)}${c.days ? ' · 在案 ' + c.days + ' 天' : ''}${c.teachers && c.teachers.length ? ' · ' + esc(c.teachers.join('、')) : ''}</span>
+      ${closed ? `<span class="pill ${c.success ? 'good' : 'warn'}">已結案：${esc(c.reason || '')}</span>` : `<span class="pill">剩 ${p.remaining} 堂</span>`}</section>
+    ${closed ? '' : groupCard()}${closed ? '' : `<button class="btn ghost sm" data-act="famOpen" data-id="${esc(p.id)}" data-from="progress">家屬與邀請碼 ›</button>`}${stageCard()}${chartCard()}
+    ${closed ? '' : `<button class="btn" data-act="openCase" data-id="${esc(p.id)}">填寫上課紀錄</button>`}
+    <h2 style="margin-top:4px">最近紀錄</h2>${logList(d.logs.slice(0, 5))}
+    ${closed ? '' : `<section class="card" id="closeBox"><h2>結案</h2>
+      <div class="chips">${S.prog.reasons.map((r) => `<button class="chip ${S.closePick === r ? 'on' : ''}" aria-pressed="${S.closePick === r}" data-act="closePick" data-v="${esc(r)}">${esc(r)}${S.prog.successReasons.indexOf(r) >= 0 ? '・成功' : ''}</button>`).join('')}</div>
+      <div class="grid2"><div><label class="lb" for="cdate">結案日期</label><input class="input num" id="cdate" type="date" value="${new Date().toLocaleDateString('sv-SE')}"></div>
+      <div><label class="lb" for="cnote">備註（選填）</label><input class="input" id="cnote" maxlength="200" placeholder="例如 轉加護病房"></div></div>
+      <p id="err" class="err" hidden></p>
+      <button class="btn ${S.closeConfirm ? 'warn' : 'ghost'}" data-act="closeCase">${S.closeConfirm ? `確定以「${esc(S.closePick)}」結案` : '結案'}</button>
+      <span class="muted">結案後負責老師的派案同步結束，家屬也不會再看到資料。</span></section>`}
+  </main>`;
+}
+
+function caseCard(c) {
+  return `<button class="case" data-act="openCase" data-id="${esc(c.id)}">
+    ${c.time ? `<div style="width:52px;display:flex;flex-direction:column;align-items:center;flex-shrink:0"><span class="num" style="font-size:15px;font-weight:700">${esc(c.time)}</span><span class="muted" style="font-size:11px">${esc(c.bed)}</span></div>` : ''}
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+      <strong style="font-size:15px">${esc(c.name)}</strong>
+      <div class="chips" style="gap:6px">
+        <span class="pill ${c.low ? 'warn' : ''}">剩 ${c.remaining} 堂</span>
+        ${c.weekPlan ? `<span class="pill ${c.weekDone >= c.weekPlan ? 'good' : ''}">本週 ${c.weekDone}/${c.weekPlan}</span>` : ''}
+        ${c.payReported && S.staff && S.staff.isAdmin ? '<span class="pill">家屬已回報匯款</span>' : ''}
+        ${c.cont ? `<span class="pill ${c.cont.ok ? 'good' : 'warn'}">${esc(c.cont.text)}</span>` : ''}${c.note ? `<span class="pill">${esc(c.note)}</span>` : ''}${c.tname ? `<span class="muted" style="font-size:12px">${esc(c.tname)}</span>` : ''}
+        ${c.time ? '' : `<span class="muted" style="font-size:12px">${esc(c.ward)} ${esc(c.bed)}</span>`}
+      </div></div>
+    <span class="pill ${c.done ? 'good' : ''}" style="${c.done ? '' : 'background:var(--pri);color:#fff;font-weight:700'};min-height:34px;padding:0 12px;border-radius:17px">${c.done ? '今日已填' : '填寫'}</span>
+  </button>`;
+}
+
+async function openCase(id) {
+  S.pid = id; S.result = null; S.view = 'case';
+  app.innerHTML = '<div class="center"><p class="muted">載入中…</p></div>';
+  try { S.data = await api('patient', { patientId: id }); renderCase(); window.scrollTo(0, 0); }
+  catch (e) { fatal(e); }
+}
+
+function renderCase() {
+  const d = S.data, p = d.patient, th = d.payment ? d.payment.threshold : 3;
+  const after = Math.max(0, p.remaining - 1);
+  const header = `<div class="row"><button class="back" aria-label="返回" data-act="backList">${ic('back', 22, 2)}</button><h1 style="font-size:18px">${esc(p.name)}</h1></div>
+    <section class="card" style="flex-direction:row;justify-content:space-between;align-items:center">
+      <span class="muted">${esc(p.ward)} · ${esc(p.bed)}</span><span class="pill ${p.remaining <= th ? 'warn' : ''}">目前剩 ${p.remaining} 堂</span></section>`;
+
+  if (S.result) {
+    const r = S.result;
+    app.innerHTML = `<main>${header}<section class="card" style="align-items:center;text-align:center;padding:24px 20px;gap:12px">
+      <span class="ok-ring">${ic('check', 28, 2.4)}</span><h2 style="font-size:18px">紀錄已送出</h2>
+      <div class="list" style="font-size:14px;color:#3F5258;gap:4px">
+        <span>已扣 1 堂，剩餘 <strong>${r.remaining}</strong> 堂</span>
+        ${r.notified ? '<span>已推播今日紀錄給家屬</span>' : ''}
+        ${r.reminded ? '<span style="color:#8A3E10">已發送繳費提醒</span>' : ''}
+        ${!r.families ? '<span class="muted">這位病人還沒有家屬綁定，沒有發送通知</span>' : ''}
+      </div>
+      <button class="btn" data-act="backList">回到個案列表</button></section>
+      <h2>給家屬的留言</h2>${chatBlock('staff')}</main>`;
+    return;
+  }
+
+  app.innerHTML = `<main>${header}
+    <section class="card"><h2>今日訓練項目</h2><div class="chips" id="items">${d.items.map((t) => `<button class="chip" aria-pressed="false" data-act="chip">${esc(t)}</button>`).join('')}</div></section>
+    <section class="card"><div class="grid3">
+      <div><label class="lb" for="spo2">血氧 %</label><input class="input num" id="spo2" inputmode="numeric"></div>
+      <div><label class="lb" for="hr">心率</label><input class="input num" id="hr" inputmode="numeric"></div>
+      <div><label class="lb" for="sbt">自行呼吸 時</label><input class="input num" id="sbt" inputmode="decimal"></div>
+    </div></section>
+    <section class="card"><h2>配合度</h2><div class="grid3" id="coop">${['佳', '普通', '需加強'].map((t, i) => `<button class="chip ${i === 0 ? 'on' : ''}" aria-pressed="${i === 0}" data-act="seg" style="border-radius:12px;min-height:44px">${t}</button>`).join('')}</div></section>
+    <section class="card"><label for="stage"><h2>目前階段</h2></label><select class="input" id="stage">${d.stages.map((s) => `<option ${s === p.stage ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></section>
+    <section class="card"><label for="note"><h2>給家屬的話</h2></label><textarea class="input" id="note" rows="3" maxlength="500" placeholder="今天的狀況、需要家屬協助的事…"></textarea></section>
+    ${''}
+    <p id="err" class="err" hidden></p>
+    <button class="btn" data-act="submitLog">送出紀錄並扣 1 堂</button>
+    <details class="card"><summary style="cursor:pointer;font-weight:700;min-height:28px">最近紀錄與家屬留言</summary>
+      <h2 style="margin-top:8px">最近紀錄</h2>${logList(d.logs.slice(0, 3))}
+      <h2>家屬留言</h2>${chatBlock('staff')}</details>
+  </main>`;
+}
+
+/* ---------- 收案流程 1A：收案、分案評估、初次評估、主治確認 ---------- */
+const GROUP_LABEL = { A: 'A 組・積極脫離', B: 'B 組・保養型', C: 'C 組・對照' };
+const VENT_LABEL = { Endo: 'Endo（氣管內管）', Tr: 'Tr（氣切管）', BiPAP: 'BiPAP（面罩）' };
+const IMS_TXT = ['無活動，僅能平躺', '床上主動運動', '被動移至椅子', '協助坐起自主維持', '床邊站立無法行走', '轉移至輪椅能坐', '原地踏步', '協助下行走', '協助下行走 5 公尺', '使用輔具獨立行走', '完全自主活動'];
+const MMT_ITEMS = ['肩上抬', '肘屈曲', '髖上抬', '膝伸直', '踝背屈'];
+const imsStage = (n) => (Number(n) <= 1 ? 1 : Number(n) <= 5 ? 2 : Number(n) <= 7 ? 3 : 4);
+const mmtNum = (g) => parseInt(g, 10) || 0;
+const md = (s) => String(s || '').slice(5, 10).replace('-', '/');
+const mdhm = (s) => (s ? md(s) + ' ' + String(s).slice(11, 16) : '');
+const msOf = (s) => Date.parse(String(s).replace(' ', 'T') + ':00+08:00');
+function dueText(due) {
+  if (!due) return '';
+  const h = Math.round((msOf(due) - Date.now()) / 3600e3);
+  return h < 0 ? `<span style="color:#B3261E;font-weight:700">評估逾期 ${-h} 小時（期限 ${esc(mdhm(due))}）</span>`
+    : `<span>評估期限 ${esc(mdhm(due))}（還有 ${h} 小時）</span>`;
+}
+const opt = (list, val, lab) => list.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, lab ? lab(o) : o]; return `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(l)}</option>`; }).join('');
+const msgBox = () => (S.msg ? `<p class="pill good" style="white-space:normal;padding:10px 12px;margin:0;font-size:14px;font-weight:500;line-height:1.6">${esc(S.msg)}</p>` : '');
+
+/* 老師端：待初次評估 */
+function evalTodoCards(evals) {
+  if (!evals || !evals.length) return '';
+  return `<section class="card" style="gap:8px;background:var(--warn-soft)"><h2 style="color:var(--warn-ink)">待初次評估</h2>
+    ${evals.map((x) => `<button class="case" data-act="openEval" data-id="${esc(x.pid)}" data-k="${esc(x.kind)}">
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><strong style="font-size:15px">${esc(x.name)} <span class="muted" style="font-weight:400">${esc(x.ward)} ${esc(x.bed)}・${esc(x.age)} 歲・${esc(x.vent || '')}</span></strong>
+      <span class="muted" style="font-size:12px">${esc(x.dx || '')}・${esc(x.label)}${S.staff && S.staff.isAdmin ? '・' + esc(x.teacher) : ''}</span><span style="font-size:12.5px">${dueText(x.due)}</span></div>
+      <span class="pill" style="background:var(--warn);color:#fff;font-weight:700;min-height:34px;padding:0 12px;border-radius:17px">${esc(x.label)}</span></button>`).join('')}
+    <span class="muted" style="color:var(--warn-ink)">收案後 72 小時內完成。RT 更新《肺復原首頁》並填《呼吸評估及計劃表》，PT/OT 填《復健評估及計劃表》；正式紀錄登錄在 NIS。各算 1 次實作。</span></section>`;
+}
+
+async function openEval(pid, k) {
+  S.view = 'eval'; S.evalVent = null; S.evalExcl = [];
+  app.innerHTML = '<div class="center"><p class="muted">載入中…</p></div>';
+  try { S.evalForm = await api('evalForm', { patientId: pid, kind: k }); renderEval(); window.scrollTo(0, 0); }
+  catch (e) { fatal(e); }
+}
+
+function renderEval() {
+  const F = S.evalForm, p = F.patient, rt = F.kind === 'RT', vent = S.evalVent || p.vent, bip = vent === 'BiPAP';
+  const inp = (id, label, val = '') => `<div><label class="lb" for="${id}">${label}</label><input class="input num" id="${id}" inputmode="decimal" value="${esc(val)}"></div>`;
+  const sel = (id, list, val, chg, lab) => `<select class="input num" id="${id}"${chg ? ` data-change="${chg}"` : ''}>${opt(list, val, lab)}</select>`;
+  const vOpts = bip ? ['5', '4', '3', '2', '1'] : [vent === 'Endo' ? 'E' : 'T'];
+  const other = F.other;
+  app.innerHTML = `<main>
+    <div class="row"><button class="back" aria-label="返回" data-act="backEval">${ic('back', 22, 2)}</button><h1 style="font-size:19px">初次${esc(F.label)}：${esc(p.name)}</h1></div>
+    <section class="card" style="gap:4px"><span class="muted">${esc(p.ward)} ${esc(p.bed)} · ${esc(p.age)} 歲 · ${esc(p.sex || '')} · ${esc(p.dx || '')}${p.doctor ? '・主治 ' + esc(p.doctor) : ''}</span>
+      <span style="font-size:13px">${dueText(F.due)}</span>
+      <span class="muted" style="font-size:12.5px">對應 NIS：${rt ? '《肺復原首頁》評估欄位＋《肺復原呼吸評估及計劃表》' : '《肺復原復健評估及計劃表》'}。小幫手只存分組與追蹤用的數值，完整紀錄請登錄 NIS。${other && other.done ? `另一份已由 ${esc(other.by)} 完成。` : '兩份都完成後，系統才提出建議組別。'}</span></section>
+    ${rt ? `<section class="card"><h2>呼吸器介面</h2>
+      <div class="grid3">${F.options.vents.map((t) => `<button class="chip ${vent === t ? 'on' : ''}" aria-pressed="${vent === t}" data-act="evalVent" data-v="${t}" style="border-radius:12px;min-height:44px">${t}</button>`).join('')}</div>
+      <span class="muted">收案時由管理者建立，評估時可更正（先選介面再填其他欄位）。${bip ? '<b>BiPAP：不測 RSBI、不判斷 PEEP。</b>' : 'Endo 記 VE、Tr 記 VT，總分以 1 分計。'}</span></section>
+    <section class="card"><h2>意識（GCS）</h2><div class="grid3">
+      <div><label class="lb" for="ge">睜眼 E</label>${sel('ge', ['4', '3', '2', '1'], '4')}</div>
+      <div><label class="lb" for="gv">語言 V</label>${sel('gv', vOpts, vOpts[0], '', (v) => (/\d/.test(v) ? v : 'V' + v))}</div>
+      <div><label class="lb" for="gm">動作 M</label>${sel('gm', ['6', '5', '4', '3', '2', '1'], '6')}</div></div>
+      <span class="muted">收案門檻：GCS ≥ 8、M = 6、E 為 3 或 4。</span></section>
+    <section class="card"><h2>生命徵象（休息時）</h2><div class="grid3">${inp('temp', '體溫 °C')}${inp('hr', '心跳 bpm')}${inp('sbp', '收縮壓')}</div>
+      <span class="muted">收縮壓 > 200 或 < 90、心跳 > 130 或 < 40，系統建議列 B 組；體溫 ≥ 38.5°C 會提醒確認。</span></section>
+    <section class="card"><h2>呼吸生理</h2><div class="grid2">
+      ${bip ? '' : inp('rsbi', '淺快呼吸指數 RSBI')}${inp('fio2', 'FiO₂ %')}${bip ? '' : inp('peep', 'PEEP cmH₂O')}${inp('spo2e', '休息 SpO₂ %')}
+      ${inp('pimax', 'PiMAX（選填）')}${inp('pemax', 'PeMAX（選填）')}
+      <div><label class="lb" for="stagee">目前階段</label><select class="input" id="stagee">${opt(F.stages, p.stage)}</select></div></div>
+      <div><span class="lb">自咳能力</span><div class="grid3" id="cough">${F.options.coughs.map((t, i) => `<button class="chip ${i === 0 ? 'on' : ''}" aria-pressed="${i === 0}" data-act="seg" style="border-radius:12px;min-height:44px">${t}</button>`).join('')}</div></div>
+      <span class="muted">IMS／STAGE 由 PT/OT 的復健評估填寫，RT 在 NIS 首頁登錄時照抄。</span></section>`
+    : `<section class="card"><h2>意識與警醒程度</h2><div><label class="lb" for="alert">警醒程度</label>${sel('alert', F.options.alerts, F.options.alerts[0])}</div>
+      <span class="muted">收案門檻：清醒可配合指令，或嗜睡偶爾可配合簡單指令。</span></section>
+    <section class="card"><h2>活動度</h2><div><label class="lb" for="ims">ICU 活動量表 IMS</label>${sel('ims', [['', '請選擇']].concat(IMS_TXT.map((t, i) => [String(i), i + ' 分・' + t])), '', 'imsChg')}</div>
+      <span id="imsStage" class="pill" style="align-self:flex-start">STAGE —</span>
+      <span class="muted">STAGE 1：IMS 0–1；2：2–5；3：6–7；4：8–10。收案門檻：IMS ≥ 1。</span></section>
+    <section class="card"><div class="between"><h2>徒手肌力測驗 MMT</h2><strong class="num" id="mmtTot">總分 30/50</strong></div>
+      <div style="display:grid;grid-template-columns:1fr 92px 92px;gap:6px;align-items:center;font-size:14px"><span></span><span class="muted">右</span><span class="muted">左</span>
+      ${MMT_ITEMS.map((t) => `<span>${t}</span>${['右', '左'].map((s) => `<select class="input num mmt" aria-label="${s}${t}" data-change="mmtChg" style="height:40px">${opt(F.options.mmt, '3')}</select>`).join('')}`).join('')}</div>
+      <span class="muted">10 項加總為 MMT 總分（加減號不計，0–50），團隊週會用來和前次評估比較。</span></section>`}
+    <section class="card"><h2>排除與暫緩條件</h2><div class="chips" id="excl">${F.excl.map((t) => `<button class="chip" aria-pressed="false" data-act="chip">${esc(t)}</button>`).join('')}</div>
+      <span class="muted">有任一項，或年齡 > 75、GCS < 8、M ≤ 5、FiO₂ > 60%、PEEP > 10（BiPAP 不判斷）、SpO₂ < 90%、生命徵象嚴重異常，系統建議 B 組。收案標準是建議，以主治醫師確認為準。</span></section>
+    <section class="card"><label for="goal"><h2>初步治療目標（${rt ? '呼吸' : '復健'}）</h2></label><input class="input" id="goal" maxlength="80" placeholder="${rt ? '例如 4 週內白天脫離呼吸器 8 小時' : '例如 床邊站立 3 分鐘'}"></section>
+    <label class="card" style="flex-direction:row;align-items:center;font-size:14.5px;cursor:pointer"><input type="checkbox" id="nis" style="width:22px;height:22px;accent-color:var(--pri)"> 已登錄 NIS</label>
+    <p id="err" class="err" hidden></p>
+    <button class="btn" data-act="submitEval">送出${esc(F.label)}</button>
+  </main>`;
+}
+
+async function acctRefresh() {
+  S.acct = await api('acctHome', { month: S.acct ? S.acct.month.m : '' });
+  if (S.acctPid) S.acctP = await api('acctPatient', { patientId: S.acctPid });
+  renderAcct(); window.scrollTo(0, 0);
+}
+async function backFromEval() {
+  S.view = 'list';
+  if (S.staff && S.staff.isAdmin && S.staffTab === 'intake') { app.innerHTML = '<div class="center"><p class="muted">載入中…</p></div>'; S.intake = await api('intakeHome').catch((e) => fatal(e)); if (S.intake) renderIntake(); window.scrollTo(0, 0); return; }
+  const keep = S.msg; await loadStaff(); S.msg = keep; renderStaff(); window.scrollTo(0, 0);
+}
+
+/* 管理者：收案 */
+async function loadIntake() {
+  try { S.intake = await api('intakeHome'); } catch (e) { return fatal(e); }
+  if (S.staffTab === 'intake' && S.view === 'list') renderIntake();
+}
+
+function renderIntake() {
+  const I = S.intake, o = I.options;
+  const tsel = (id, k, val) => `<select class="input" id="${id}"><option value="">請選擇</option>${I.teachers[k].map((t) => `<option value="${esc(t.id)}" ${t.id === val ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>`;
+  const nowLocal = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 16);
+  const form = S.addOpen ? `<section class="card" id="addBox"><div class="between"><h2>新增收案（建立肺復原首頁）</h2><button class="link" data-act="toggleAdd">取消</button></div>
+      <div class="grid2">
+        <div><label class="lb" for="nname">病人姓名</label><input class="input" id="nname" maxlength="20"></div>
+        <div><label class="lb" for="nage">年齡</label><input class="input num" id="nage" type="number" min="1" max="120"></div>
+        <div><label class="lb" for="nsex">性別</label><select class="input" id="nsex">${opt(o.sexes)}</select></div>
+        <div><label class="lb" for="nmrn">病歷號（選填）</label><input class="input num" id="nmrn" maxlength="20"></div>
+        <div><label class="lb" for="nward">病房</label><input class="input" id="nward" maxlength="10"></div>
+        <div><label class="lb" for="nbed">床號</label><input class="input" id="nbed" maxlength="10"></div>
+        <div><label class="lb" for="nadmit">入住日期</label><input class="input num" id="nadmit" type="date" value="${new Date(Date.now() + 8 * 3600e3 - 7 * 864e5).toISOString().slice(0, 10)}"></div>
+        <div><label class="lb" for="nintake">收案時間</label><input class="input num" id="nintake" type="datetime-local" value="${nowLocal}"></div>
+        <div><label class="lb" for="ndoc">主治醫師</label><input class="input" id="ndoc" maxlength="12"></div>
+        <div><label class="lb" for="nfam">主要家屬</label><input class="input" id="nfam" maxlength="10" placeholder="例如 女兒"></div>
+        <div><label class="lb" for="nvent">呼吸器介面</label><select class="input" id="nvent">${opt(o.vents, 'Tr', (v) => VENT_LABEL[v])}</select></div>
+        <div><label class="lb" for="nsmoke">抽菸史</label><select class="input" id="nsmoke">${opt(o.smokes)}</select></div>
+      </div>
+      <div><label class="lb" for="ncare">照護支持</label><select class="input" id="ncare">${opt(o.cares)}</select></div>
+      <div><label class="lb" for="ndx">疾病族群</label><select class="input" id="ndx">${opt(o.dx)}</select></div>
+      <strong style="font-size:14px">分案評估</strong>
+      <div class="grid2"><div><label class="lb" for="nrt">呼吸評估（RT）</label>${tsel('nrt', 'RT', '')}</div><div><label class="lb" for="npt">復健評估（PT/OT）</label>${tsel('npt', 'PT', '')}</div></div>
+      <p id="err" class="err" hidden></p>
+      <button class="btn" data-act="addIntake">新增並產生家屬邀請碼</button>
+      <span class="muted">收案時間以 NIS 首頁為準，系統從這個時間起算 ${I.hours} 小時評估期限。評估老師可稍後再分案。</span></section>`
+    : `<button class="btn" data-act="toggleAdd">＋ 新增收案</button>`;
+  const card = (c) => {
+    let act = '';
+    const parts = c.parts.map((x) => `<div class="between" style="align-items:center;font-size:13.5px"><span>${esc(x.label)}：${x.teacher ? esc(x.teacher) : '<span class="muted">尚未分案</span>'}
+        ${x.done ? `<span class="pill good">✓ ${esc(mdhm(x.doneAt))}</span>${x.nis ? '' : ' <span class="pill warn">NIS 未登錄</span>'}` : ''}</span>
+        ${x.teacher && !x.done ? `<button class="link" style="min-height:32px;font-size:13px" data-act="openEval" data-id="${esc(c.id)}" data-k="${x.k}">代填</button>` : ''}</div>`).join('');
+    if (c.flow === '待評估') {
+      const need = c.parts.filter((x) => !x.done);
+      act = `${parts}<details ${need.some((x) => !x.teacher) ? 'open' : ''}><summary style="cursor:pointer;font-size:13.5px;color:var(--pri);font-weight:700;min-height:32px">分案／改派評估老師</summary>
+        <div class="grid2" style="margin-top:6px">${need.map((x) => `<div><label class="lb" for="as${x.k}-${esc(c.id)}">${esc(x.label)}</label>${tsel(`as${x.k}-${c.id}`, x.k, x.tid)}</div>`).join('')}</div>
+        <button class="btn sm" style="margin-top:8px" data-act="assignEval" data-id="${esc(c.id)}">儲存分案</button></details>`;
+    } else if (c.flow === '待主治確認') {
+      const s = c.suggest || { group: '待討論', reasons: [], unmet: [], hints: [] }, R = c.parts[0], P = c.parts[1];
+      act = `${parts}<div style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px">
+          <span class="muted">呼吸</span><span>${esc(R.vent || '')}・GCS ${esc(R.gcs)}・RSBI ${R.vent === 'BiPAP' ? '不測' : esc(R.rsbi)}・FiO₂ ${esc(R.fio2)}%・PEEP ${R.vent === 'BiPAP' ? '—' : esc(R.peep)}・SpO₂ ${esc(R.spo2)}%・自咳 ${esc(R.cough)}</span>
+          <span class="muted">復健</span><span>${esc(P.alert)}・IMS ${esc(P.ims)}（STAGE ${esc(P.stage)}）・MMT ${esc(P.mmt)}/50</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;background:var(--pri-soft);border-radius:12px;padding:10px 12px">
+          <span>系統建議：<strong>${esc(s.group === '待討論' ? '需團隊討論' : GROUP_LABEL[s.group])}</strong></span>
+          ${s.reasons.length ? `<span class="muted" style="font-size:12.5px">保養型原因：${esc(s.reasons.join('、'))}</span>` : ''}
+          ${s.group === '待討論' && s.unmet.length ? `<span class="muted" style="font-size:12.5px">未達：${esc(s.unmet.join('、'))}</span>` : ''}
+          ${s.hints.length ? `<span class="muted" style="font-size:12.5px">${esc(s.hints.join('；'))}</span>` : ''}
+          <span class="muted" style="font-size:12.5px">收案標準是建議。治療師向主治醫師報告後，記錄主治醫師確認的組別；開案後管理者仍可在個案頁調整。</span>
+          <div class="grid2"><div><label class="lb" for="dby-${esc(c.id)}">主治醫師</label><input class="input" id="dby-${esc(c.id)}" maxlength="12" value="${esc(c.doctor)}"></div>
+            <div><label class="lb" for="dg-${esc(c.id)}">確認組別</label><select class="input" id="dg-${esc(c.id)}">${opt(['A', 'B'], s.group === '待討論' ? '' : s.group, (g) => GROUP_LABEL[g])}</select></div>
+            <div><label class="lb" for="dd-${esc(c.id)}">確認日期</label><input class="input num" id="dd-${esc(c.id)}" type="date" value="${new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)}"></div></div>
+          <div><label class="lb" for="dgoal-${esc(c.id)}">初步治療目標（主治醫師確認）</label><input class="input" id="dgoal-${esc(c.id)}" maxlength="120" value="${esc(c.goal)}"></div>
+          <div><label class="lb" for="dnote-${esc(c.id)}">調整原因（和建議不同時必填）</label><input class="input" id="dnote-${esc(c.id)}" maxlength="100"></div>
+          <button class="btn sm" data-act="docConfirm" data-id="${esc(c.id)}">主治醫師已確認</button></div>`;
+    } else if (c.flow === '待繳費') {
+      const f = c.fee;
+      act = `${parts}<span>${esc(GROUP_LABEL[c.group] || '')}${f ? `・${esc(f.plan)}・NT$ ${money(f.amount)}` : ''}</span>
+        <div class="between" style="align-items:center"><span class="pill ${f && f.status === '待確認' ? 'warn' : ''}">${f ? esc(feeState(f)[0]) : '待繳費'}</span><button class="btn sm" data-act="goAcct">到帳務處理 ›</button></div>
+        <span class="muted" style="font-size:12.5px">確認入帳後就會正式開案、派案，並從收案清單移到個案進度。</span>`;
+    } else {
+      act = `${parts}<span>主治 ${esc(c.doc ? c.doc.by : c.doctor)} 確認：<strong>${esc(GROUP_LABEL[c.group] || '')}</strong>${c.doc ? '・' + esc(md(c.doc.date)) : ''}</span>
+        ${c.doc && c.doc.goal ? `<span class="muted">治療目標：${esc(c.doc.goal)}</span>` : ''}
+        ${openCaseForm(c)}`;
+    }
+    const step = { '待評估': 1, '待主治確認': 2, '待開案': 3, '待繳費': 4 }[c.flow];
+    return `<section class="card" style="gap:8px"><div class="between"><strong>${esc(c.name)} <span class="muted" style="font-weight:400">${esc(c.ward)} ${esc(c.bed)}・${esc(c.age)} 歲・${esc(c.sex)}</span></strong><span class="pill warn">${esc(c.flow)}</span></div>
+      <span class="muted" style="font-size:12px">${esc(c.dx)}・${esc(c.vent)}・入住 ${esc(md(c.admit))}・收案 ${esc(mdhm(c.intakeAt))}${c.doctor ? '・主治 ' + esc(c.doctor) : ''}・邀請碼 <span class="num">${esc(c.code)}</span></span>
+      ${c.flow === '待評估' ? `<span style="font-size:13px">${dueText(c.due)}</span>` : ''}
+      <button class="link" style="align-self:flex-start;min-height:30px;font-size:13px;padding:0" data-act="famOpen" data-id="${esc(c.id)}">家屬與邀請碼（已綁定 ${(I.famCount[c.id] || 0)}/${I.famMax}） ›</button>
+      <div style="display:flex;gap:3px" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<i style="flex:1;height:6px;border-radius:3px;background:${i <= step ? 'var(--warn)' : 'var(--line)'}"></i>`).join('')}</div>${act}</section>`;
+  };
+  app.innerHTML = `<main>
+    <div class="top"><div><span class="muted">管理者</span><h1>收案</h1></div></div>
+    ${warnBox(I.warn)}${msgBox()}${S.addOpen ? '' : '<p id="err" class="err" hidden></p>'}
+    ${I.noKind.length ? `<p class="err" style="margin:0">「老師」分頁有 ${I.noKind.length} 位沒填類別（${esc(I.noKind.join('、'))}），分案時不會出現。請填呼吸治療、復健治療或中醫。</p>` : ''}
+    ${I.nis.length ? `<section class="card" style="gap:6px"><h2>NIS 未登錄</h2><div class="list">${I.nis.map((x) => `<div class="li"><div><strong>${esc(x.name)}</strong> <span class="muted">${esc(x.label)}・${esc(x.by)} ${esc(md(x.date))}</span></div><button class="btn ghost sm" data-act="nisMark" data-id="${esc(x.pid)}" data-k="${esc(x.k)}">已登錄</button></div>`).join('')}</div></section>` : ''}
+    ${form}
+    <span class="muted">流程：入住一週後收案（建立首頁）→ 分案評估 → ${I.hours} 小時內完成呼吸、復健評估 → 向主治醫師報告、確認分組 → 開案開單 → 帳務：通知繳費、確認入帳 → 正式開案</span>
+    ${I.list.map(card).join('') || '<p class="muted">目前沒有收案中的個案。</p>'}
+    ${famPendingBox(I.firstMeet)}
+  </main>${nav(staffTabs(S.staff), 'intake', 'staffTab')}`;
+}
+
+/* 管理者：調整組別（個案頁） */
+function groupCard() {
+  const d = S.data, p = d.patient;
+  if (!S.staff || !S.staff.isAdmin || !p.group) return '';
+  return `<section class="card" id="groupBox" style="gap:8px"><div class="between"><h2>組別</h2><span class="pill ${p.group === 'B' ? 'warn' : 'good'}">${esc(GROUP_LABEL[p.group] || p.group)}</span></div>
+    <span class="muted" style="font-size:12.5px">${p.vent ? '呼吸器介面 ' + esc(VENT_LABEL[p.vent] || p.vent) + '・' : ''}收案標準是建議，可依臨床情形（例如第三週評估後）調整，脫離率依當時組別計算。</span>
+    <div class="grid2"><div><label class="lb" for="agrp">調整為</label><select class="input" id="agrp">${opt(['A', 'B'], p.group, (g) => GROUP_LABEL[g])}</select></div>
+      <div><label class="lb" for="awhy">調整原因</label><input class="input" id="awhy" maxlength="100" placeholder="例如 第三週評估 IMS 進步到 4"></div></div>
+    <p id="gerr" class="err" hidden></p>
+    <button class="btn ghost sm" data-act="groupAdjust">調整組別</button>
+    ${d.groupLog.length ? `<div class="list">${d.groupLog.map((x) => `<div class="li"><span>${esc(md(x.date))} ${esc(x.from)} → <b>${esc(x.to)}</b> 組</span><span class="muted" style="font-size:12.5px">${esc(x.why)}・${esc(x.by)}</span></div>`).join('')}</div>` : ''}</section>`;
+}
+
+/* ---------- 1B：開案開單、帳務（只有管理者）、家屬繳費回報 ---------- */
+const warnBox = (w) => (w ? `<p class="pill warn" style="white-space:normal;padding:10px 12px;margin:0;font-size:13px;line-height:1.6">⚠ ${esc(w)}</p>` : '');
+const money = (n) => Number(n || 0).toLocaleString('en-US');
+const BANK_TXT = () => (S.data && S.data.payment ? S.data.payment.info : '');
+
+/* 收案頁：待開案 → 開案開單表單 */
+function openCaseForm(c) {
+  const I = S.intake, g = c.group || 'A';
+  const tsel = (id, k) => `<select class="input" id="${id}"><option value="">請選擇</option>${I.teachers[k].map((t) => `<option value="${esc(t.id)}" ${(k === 'RT' ? c.parts[0].tid : c.parts[1].tid) === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>`;
+  return `<div style="display:flex;flex-direction:column;gap:8px;background:var(--pri-soft);border-radius:12px;padding:10px 12px">
+    <strong>開案開單</strong>
+    <div class="grid2"><div><label class="lb" for="og-${esc(c.id)}">組別</label><select class="input" id="og-${esc(c.id)}">${['A', 'B', 'C'].map((k) => `<option value="${k}" ${k === g ? 'selected' : ''}>${GROUP_LABEL[k]}${k === c.group ? '（主治確認）' : ''}</option>`).join('')}</select></div>
+      <div><label class="lb" for="oper-${esc(c.id)}">每週次數（RT、PT/OT 各）</label><input class="input num" id="oper-${esc(c.id)}" type="number" min="1" max="10" value="${g === 'B' ? 2 : 3}"></div></div>
+    <div><label class="lb" for="op-${esc(c.id)}">方案</label><select class="input" id="op-${esc(c.id)}">${I.plans.map((pl) => `<option value="${esc(pl.name)}">${esc(pl.name)}${pl.special ? '（特例）' : ''}</option>`).join('')}</select></div>
+    <label class="row" style="font-size:14px"><input type="checkbox" id="osp-${esc(c.id)}" style="width:20px;height:20px"> 特例（選 9,600 方案時要勾）</label>
+    <div class="grid2"><div><label class="lb" for="ort-${esc(c.id)}">呼吸治療 RT 老師</label>${tsel('ort-' + c.id, 'RT')}</div><div><label class="lb" for="opt-${esc(c.id)}">復健治療 PT/OT 老師</label>${tsel('opt-' + c.id, 'PT')}</div></div>
+    <div><label class="lb" for="ogr-${esc(c.id)}">組別和主治確認不同時，填原因</label><input class="input" id="ogr-${esc(c.id)}" maxlength="100"></div>
+    <button class="btn sm" data-act="feeOpen" data-id="${esc(c.id)}">開單（產生費用單與同意書）</button>
+    <span class="muted" style="font-size:12.5px">選 C 組＝家屬不參加自費專案，列為對照組，不收費、不派案。開單後到「帳務」列印單據、通知繳費。</span></div>`;
+}
+
+/* 帳務 */
+async function loadAcct(month) {
+  try { S.acct = await api('acctHome', { month: month || (S.acct && S.acct.month.m) || '' }); } catch (e) { return fatal(e); }
+  if (S.staffTab === 'acct') renderAcct();
+}
+const feeState = (x) => (x.status === '已入帳' ? ['已入帳', 'good'] : x.status === '待確認' ? ['待確認', 'warn'] : x.status === '待通知' ? ['待通知繳費', ''] : [x.late ? '逾期未繳' : '等家屬繳費', x.late ? 'warn' : '']);
+function feeRow(x, actions) {
+  return `<div class="li" style="flex-wrap:wrap;align-items:flex-start"><div>
+    <button class="link" style="min-height:28px;padding:0;font-size:15px" data-act="acctOpen" data-id="${esc(x.pid)}">${esc(x.name)} ›</button> <span class="pill">${esc(x.kind)}${x.period > 1 ? '・第 ' + x.period + ' 期' : ''}</span>
+    <div class="num" style="font-size:13.5px">NT$ ${money(x.amount)} <span class="muted" style="font-size:12px">${esc(x.no)}</span></div>
+    <div class="muted" style="font-size:12.5px">${x.status === '待確認' ? `${esc(x.way)}${x.last5 ? '・後五碼 ' + esc(x.last5) : ''}・${esc(md(x.reported))} 回報` : x.status === '待通知' ? `${esc(md(x.date))} 開單，還沒通知家屬` : `${esc(md(x.notified))} 已通知・期限 ${esc(md(x.due))}${x.rejected ? '・上次退回：' + esc(x.rejected) : ''}`}</div></div>
+    <span class="row" style="gap:6px;flex-wrap:wrap">${actions}</span></div>`;
+}
+function renderAcct() {
+  const A = S.acct, v = S.acctView || 'todo';
+  if (S.acctPid && S.acctP) return renderAcctPatient();
+  const seg = `<div class="grid3" style="gap:6px;background:var(--line);padding:4px;border-radius:12px">${[['todo', '待辦'], ['cases', '個案帳務'], ['month', '月結']].map(([k, l]) => `<button class="chip ${v === k ? 'on' : ''}" style="border-radius:9px" data-act="acctView" data-v="${k}">${l}</button>`).join('')}</div>`;
+  let body = '';
+  if (v === 'todo') {
+    const T = A.todo, docs = (x) => `<button class="btn ghost sm" data-act="feeDocs" data-no="${esc(x.no)}">單據 PDF</button>`;
+    const sec = (n, title, list, hint, rows) => `<section class="card" id="todo${n}" style="gap:6px${list.length ? '' : ';opacity:.75'}"><div class="between" style="align-items:center"><h2>${n}　${title}</h2><span class="pill ${list.length ? 'warn' : ''}">${list.length} 筆</span></div>
+      ${list.length ? `<span class="muted" style="font-size:12.5px">${hint}</span><div class="list">${rows}</div>` : '<span class="muted" style="font-size:12.5px">沒有待辦。</span>'}</section>`;
+    const tile = (n, l, list) => `<button class="card" style="border:0;padding:10px;gap:2px;cursor:pointer;text-align:left" data-act="todoJump" data-v="${n}"><span class="muted" style="font-size:11.5px">${l}</span><span class="num" style="font-size:22px;font-weight:800;color:${list.length ? 'var(--warn-ink)' : 'var(--muted)'}">${list.length}</span></button>`;
+    body = `<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">${tile('①', '待通知', T.notify)}${tile('②', '等繳費', T.wait)}${tile('③', '待確認', T.review)}${tile('④', '待續案', T.renew)}</div>
+      ${S.rcpt ? `<section class="card" style="gap:8px"><div class="between"><h2>收據：${esc(S.rcpt.name)}</h2><button class="link" data-act="rcptClose">關閉</button></div><img src="${S.rcpt.image}" alt="收據" style="width:100%;border-radius:10px"></section>` : ''}
+      ${sec('①', '已開單，待通知繳費', T.notify, '家屬在費用單、同意書簽名後，按「通知繳費」推播給家屬。', T.notify.map((x) => feeRow(x, `${docs(x)}<button class="btn sm" data-act="feeNotify" data-no="${esc(x.no)}">通知繳費</button>`)).join(''))}
+      ${sec('②', '已通知，等家屬繳費', T.wait, '家屬繳費後會上傳收據；已在櫃檯繳清的，可直接按「櫃檯已繳費」。逾期的排在最前面。', T.wait.map((x) => feeRow(x, `${docs(x)}<button class="btn ghost sm" data-act="feeConfirm" data-no="${esc(x.no)}">櫃檯已繳費</button>`)).join(''))}
+      ${sec('③', '家屬已回報，待確認入帳', T.review, '先按「看收據」核對金額與後五碼；開案費用確認入帳後即正式開案派案。', T.review.map((x) => feeRow(x, S.rejNo === x.no
+        ? `<input class="input" id="rejWhy" maxlength="40" placeholder="退回原因，例如 照片模糊" style="height:38px;width:170px"><button class="btn warn sm" data-act="feeReject" data-no="${esc(x.no)}">確定退回</button>`
+        : `<button class="btn ghost sm" data-act="rcptView" data-no="${esc(x.no)}" data-name="${esc(x.name)}">看收據</button><button class="btn ghost sm" data-act="feeReject" data-no="${esc(x.no)}">退回</button><button class="btn sm" data-act="feeConfirm" data-no="${esc(x.no)}">確認入帳</button>`)).join(''))}
+      ${sec('④', '第三週，待決定續案', T.renew, '看剩餘堂數與第三週評估，選了才開下一期費用單（之後回到 ① 通知繳費）。', T.renew.map((x) => `<div class="li" style="flex-wrap:wrap"><div><strong>${esc(x.name)}</strong> <span class="pill">${esc(x.group)} 組</span>
+          <div class="muted" style="font-size:12.5px">${esc(x.plan)}・剩 ${x.remaining} 堂・第三週 ${esc(md(x.from))}–${esc(md(x.to))}</div></div>
+        <div class="row" style="gap:6px;flex-wrap:wrap"><select class="input" id="rn-${esc(x.pid)}" style="height:40px;width:auto">${A.plans.filter((pl) => !pl.special).map((pl) => `<option value="${esc(pl.name)}" ${pl.name === x.plan ? 'selected' : ''}>${esc(pl.name)}${pl.name === x.plan ? '（原方案）' : ''}</option>`).join('')}</select>
+          <button class="btn sm" data-act="renewCreate" data-id="${esc(x.pid)}">開下一期費用單</button><button class="btn ghost sm" data-act="renewDecline" data-id="${esc(x.pid)}">不續案</button></div></div>`).join(''))}
+      <span class="muted">退費與結案帳務會在第 4 批加入「退費」分頁。</span>`;
+  } else if (v === 'cases') {
+    body = `<section class="card" style="gap:0">${A.cases.map((c) => { const st = c.open ? feeState(c.open) : ['已繳清', 'good'];
+      return `<button class="case" data-act="acctOpen" data-id="${esc(c.pid)}" style="border-radius:0;border-bottom:1px solid var(--line);padding:12px 4px"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+        <strong>${esc(c.name)} <span class="muted" style="font-weight:400;font-size:12.5px">${esc(c.plan)}</span></strong><span class="muted num" style="font-size:12.5px">已收 NT$ ${money(c.paid)}${c.open ? '・本筆 NT$ ' + money(c.open.amount) : ''}</span></div>
+        <span class="pill ${st[1]}">${esc(st[0])}</span></button>`; }).join('') || '<p class="muted" style="padding:12px">還沒有費用單。</p>'}</section>`;
+  } else {
+    const M = A.month, ym = (k) => { const d = new Date(); d.setMonth(d.getMonth() - k); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+    const byWay = {}; M.ins.forEach((x) => { byWay[x.way || '櫃檯繳費'] = (byWay[x.way || '櫃檯繳費'] || 0) + x.amount; });
+    body = `<div class="grid3" style="gap:6px">${[0, 1, 2].map((k) => `<button class="chip ${M.m === ym(k) ? 'on' : ''}" data-act="acctMonth" data-v="${ym(k)}">${k === 0 ? '本月' : k === 1 ? '上月' : '前月'}</button>`).join('')}</div>
+      <div class="grid2"><div class="card" style="padding:12px;gap:2px"><span class="muted" style="font-size:12px">${esc(M.m)} 入帳 ${M.ins.length} 筆</span><b class="num" style="font-size:20px">NT$ ${money(M.total)}</b></div>
+        <div class="card" style="padding:12px;gap:2px"><span class="muted" style="font-size:12px">依方式</span>${Object.keys(byWay).map((k) => `<span class="num" style="font-size:13px">${esc(k)} ${money(byWay[k])}</span>`).join('') || '—'}</div></div>
+      <section class="card" style="gap:0">${M.ins.map((x) => `<div class="li"><span class="num" style="font-size:13px">${esc(md(x.paid))}</span><span style="flex:1">${esc(x.name)} <span class="muted" style="font-size:12px">${esc(x.kind)}・${esc(x.way || '櫃檯繳費')}</span></span><span class="num">${money(x.amount)}</span></div>`).join('') || '<p class="muted" style="padding:12px">這個月沒有入帳。</p>'}</section>
+      <button class="btn ghost sm" data-act="acctCsv">下載本月明細（CSV）</button><span class="muted">入帳日以「確認入帳」那天為準。退費會在第 4 批加入。建議用電腦打開小幫手下載。</span>`;
+  }
+  app.innerHTML = `<main><div class="top"><div><span class="muted">管理者</span><h1>帳務</h1></div></div>${warnBox(A.warn)}${msgBox()}<p id="err" class="err" hidden></p>${seg}${body}</main>${nav(staffTabs(S.staff), 'acct', 'staffTab')}`;
+}
+function renderAcctPatient() {
+  const P = S.acctP;
+  app.innerHTML = `<main><div class="row"><button class="back" aria-label="返回" data-act="acctBack">${ic('back', 22, 2)}</button><h1 style="font-size:19px">${esc(P.name)} 的帳務</h1></div>${msgBox()}<p id="err" class="err" hidden></p>
+    <section class="card" style="gap:4px"><span>${esc(P.ward || '')} ${esc(P.bed || '')}・${esc(P.plan || '尚未開單')}${P.group ? '・' + esc(P.group) + ' 組' : ''}${P.remaining != null ? '・剩 ' + P.remaining + ' 堂' : ''}</span><b class="num">已收 NT$ ${money(P.paid)}</b></section>
+    ${P.fees.map((x) => { const st = feeState(x), dot = (on, t, d) => `<span style="font-size:12px;color:${on ? 'var(--good)' : 'var(--muted)'}">${on ? '●' : '○'} ${t}${d ? ' ' + esc(md(d)) : ''}</span>`;
+      return `<section class="card" style="gap:6px"><div class="between"><strong>${esc(x.kind)}${x.period > 1 ? '・第 ' + x.period + ' 期' : ''} <span class="muted" style="font-weight:400">${esc(x.plan)}</span></strong><span class="pill ${st[1]}">${esc(st[0])}</span></div>
+        <div class="num" style="font-weight:700">NT$ ${money(x.amount)} <span class="muted" style="font-weight:400;font-size:12px">${esc(x.no)}</span></div>
+        <div class="row" style="gap:12px;flex-wrap:wrap">${dot(true, '開單', x.date)}${dot(!!x.notified, '通知', x.notified)}${dot(!!x.reported, '回報', x.reported)}${dot(x.status === '已入帳', '入帳', x.paid)}</div>
+        ${x.status === '已入帳' ? `<span class="muted" style="font-size:12.5px">${esc(x.way || '櫃檯繳費')}${x.last5 ? '・後五碼 ' + esc(x.last5) : ''}</span>` : ''}${x.rejected && x.status !== '已入帳' ? `<span class="pill warn" style="align-self:flex-start">已退回：${esc(x.rejected)}</span>` : ''}
+        <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn ghost sm" data-act="feeDocs" data-no="${esc(x.no)}">單據 PDF</button>${x.hasReceipt ? `<button class="btn ghost sm" data-act="rcptView" data-no="${esc(x.no)}" data-name="${esc(P.name)}">看收據</button>` : ''}
+          ${x.status === '待通知' ? `<button class="btn sm" data-act="feeNotify" data-no="${esc(x.no)}">通知繳費</button>` : ''}${['待繳費', '待確認'].indexOf(x.status) >= 0 ? `<button class="btn sm" data-act="feeConfirm" data-no="${esc(x.no)}">${x.status === '待確認' ? '確認入帳' : '櫃檯已繳費'}</button>` : ''}</div></section>`; }).join('') || '<p class="muted">還沒有費用單。</p>'}
+    ${S.rcpt ? `<section class="card" style="gap:8px"><div class="between"><h2>收據</h2><button class="link" data-act="rcptClose">關閉</button></div><img src="${S.rcpt.image}" alt="收據" style="width:100%;border-radius:10px"></section>` : ''}
+  </main>${nav(staffTabs(S.staff), 'acct', 'staffTab')}`;
+}
+
+/* 家屬：繳費回報（匯款或櫃檯，一定要上傳收據照片） */
+function feeCard(fee) {
+  if (!fee) return '';
+  const head = `<section class="card" style="background:var(--warn-soft);color:var(--warn-ink);gap:8px"><div class="row">${ic('alert', 22, 2)}<h2>${fee.kind === '續案' ? '第 ' + fee.period + ' 期續案繳費' : '開案繳費'}</h2></div>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px"><span>方案</span><strong>${esc(fee.plan)}</strong><span>金額</span><strong class="num">NT$ ${money(fee.amount)}</strong>
+      ${fee.due ? `<span>繳費期限</span><strong>${esc(md(fee.due))}</strong>` : ''}<span>費用單</span><strong class="num">${esc(fee.no)}</strong></div></section>`;
+  if (fee.status === '待確認') return head + `<section class="card" style="background:var(--good-soft)"><h2>已回報繳費，等待確認</h2><span>${esc(fee.way)}${fee.last5 ? '・後五碼 ' + esc(fee.last5) : ''}・${esc(md(fee.reported))} 回報</span><span class="muted">專案經理確認後會用 LINE 通知您。</span></section>`;
+  const way = S.payWay || '匯款';
+  return head + `<section class="card" style="gap:10px" id="payBox"><h2>繳費後回報</h2>
+    ${fee.rejected ? `<p class="pill warn" style="white-space:normal;padding:10px 12px;margin:0;font-size:14px">上次回報被退回：${esc(fee.rejected)}。請重新上傳。</p>` : ''}
+    <div class="grid2">${['匯款', '櫃檯繳費'].map((t) => `<button class="chip ${way === t ? 'on' : ''}" aria-pressed="${way === t}" data-act="payWay" data-v="${t}" style="border-radius:12px;min-height:44px">${t}</button>`).join('')}</div>
+    ${way === '匯款' ? `<div style="background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7">匯款帳戶：${esc(BANK_TXT())}</div>
+      <div><label class="lb" for="last5">匯款帳號後五碼</label><input class="input num" id="last5" inputmode="numeric" maxlength="5"></div>`
+    : '<span class="muted" style="font-size:13.5px">持費用單第二聯到書記處開繳費單，再到一樓櫃檯繳費；繳完拍下收據上傳。</span>'}
+    <div><span class="lb">收據照片（必填）</span><label class="btn ghost sm" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">${S.rcptImg ? '重新拍照／選照片' : '拍照或選照片'}<input type="file" id="rcpt" accept="image/*" data-change="rcpt" style="display:none"></label></div>
+    ${S.rcptImg ? `<img src="${S.rcptImg}" alt="收據預覽" style="max-width:180px;border-radius:10px;border:1px solid var(--line)">` : ''}
+    <p id="err" class="err" hidden></p>
+    <button class="btn" data-act="feeReport">送出繳費回報</button>
+    <span class="muted">收據照片只有專案經理看得到，確認入帳後才算完成繳費。</span></section>`;
+}
+async function shrinkImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.8);
+  } finally { URL.revokeObjectURL(url); }
+}
+
+/* ---------- 1C：家屬與邀請碼（管理者）、邀請卡 QR ---------- */
+const QR_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+function loadScriptOnce(src) { return new Promise((ok, no) => { if (window.qrcode) return ok(); const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); }); }
+async function qrData(text) { try { await loadScriptOnce(QR_LIB); const q = window.qrcode(0, 'M'); q.addData(text); q.make(); return q.createDataURL(6, 2); } catch (e) { return ''; } }
+const famLink = (code) => `https://liff.line.me/${CONFIG.LIFF_ID}?code=${encodeURIComponent(code)}`;
+const famInviteText = (F) => `【萬華醫院 肺復原復健中心】${F.name} 的家屬您好：\n邀請您使用 LINE 小幫手查看復健進度、課表、繳費與預約家屬座談。\n1. 加入 LINE 官方帳號「${F.oaName}」：${F.oaLink}\n2. 打開聊天室下方選單「復健小幫手」\n3. 輸入邀請碼：${F.code}（或點這個連結直接綁定：${famLink(F.code)}）\n\n邀請碼 ${String(F.until).replace(/-/g, '/')} 前有效，每位病人最多 ${F.max} 位家屬，請勿轉傳。`;
+async function openFam(pid, from) {
+  S.view = 'fam'; S.famFrom = from; S.famRegen = false;
+  app.innerHTML = '<div class="center"><p class="muted">載入中…</p></div>';
+  try { S.fam = await api('famList', { patientId: pid }); S.famQr = ''; renderFam(); window.scrollTo(0, 0); qrData(famLink(S.fam.code)).then((u) => { S.famQr = u; if (S.view === 'fam') renderFam(); }); }
+  catch (e) { fatal(e); }
+}
+function renderFam() {
+  const F = S.fam, act = F.fams.filter((f) => f.active);
+  app.innerHTML = `<main>
+    <div class="row"><button class="back" aria-label="返回" data-act="famBack">${ic('back', 22, 2)}</button><h1 style="font-size:19px">${esc(F.name)} 的家屬與邀請碼</h1></div>
+    ${msgBox()}<p id="err" class="err" hidden></p>
+    <div class="row" style="gap:6px;flex-wrap:wrap">${F.expired ? '<span class="pill warn">邀請碼已過期</span>' : `<span class="pill good">有效至 ${esc(md(F.until))}</span>`}<span class="pill ${act.length >= F.max ? 'warn' : ''}">已綁定 ${act.length}/${F.max} 位</span></div>
+    <section class="card" style="border:2px solid var(--pri);gap:8px">
+      <div class="between"><div><span class="muted">萬華醫院 肺復原復健中心</span><h2>家屬 LINE 小幫手邀請卡</h2></div><span class="muted" style="text-align:right">${esc(F.ward || '')} ${esc(F.bed || '')}</span></div>
+      <div class="row" style="gap:14px;align-items:center">${S.famQr ? `<img src="${S.famQr}" alt="邀請 QR Code" style="width:130px;height:130px;image-rendering:pixelated">` : '<div style="width:130px;height:130px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center" class="muted">QR Code</div>'}
+        <div><span class="muted">邀請碼</span><div class="num" style="font-size:28px;font-weight:800;letter-spacing:2px">${esc(F.code)}</div><span class="muted">掃描 QR Code 會直接打開小幫手並帶入邀請碼</span></div></div></section>
+    <div class="grid2"><button class="btn sm" data-act="famCard">列印邀請卡（PDF）</button><button class="btn sm" style="background:#06C755" data-act="famShare">用 LINE 傳給主要家屬</button>
+      <button class="btn ghost sm" data-act="famCopyCode">複製邀請碼</button><button class="btn ghost sm" data-act="famCopyText">複製邀請訊息</button></div>
+    ${F.open ? `<button class="btn ${S.famRegen ? 'warn' : 'ghost'} sm" data-act="famRegen">${S.famRegen ? '確定重新產生（舊碼立即作廢）' : '重新產生邀請碼'}</button>` : ''}
+    <span class="muted">建議當面把邀請卡交給主要家屬並確認身分；不要貼在家族群組。邀請碼過期或外流時請重新產生，已綁定的家屬不受影響。</span>
+    <section class="card" style="gap:6px"><div class="between"><h2>已綁定的家屬</h2><span class="muted">${act.length}/${F.max} 位</span></div>
+      <div class="list">${F.fams.map((f) => `<div class="li"><div><strong>${esc(f.name)}</strong>（${esc(f.rel || '—')}）${f.primary ? ' <span class="pill">主要家屬</span>' : ''}${f.active ? '' : ' <span class="pill warn">已停用</span>'}<div class="muted num" style="font-size:12.5px">${esc(md(f.date))} 綁定</div></div>
+        <button class="btn ghost sm" data-act="famToggle" data-uid="${esc(f.uid)}">${f.active ? '停用' : '恢復'}</button></div>`).join('') || '<p class="muted" style="margin:0">還沒有家屬綁定。</p>'}</div>
+      <span class="muted">停用後這位家屬馬上看不到資料，也收不到通知；他用邀請碼也無法自己恢復。</span></section>
+  </main>`;
+}
+function copyText(text, ok) {
+  const done = () => { S.msg = ok; renderFam(); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); let r = false; try { r = document.execCommand('copy'); } catch (e) { r = false; } ta.remove(); if (r) done(); else window.prompt('請長按複製：', text); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+function famPendingBox(list) {
+  if (!list || !list.length) return '';
+  return `<section class="card" style="gap:6px"><h2>已開案，待初次座談</h2><div class="list">${list.map((x) => `<div class="li"><span>${esc(x.name)}</span>${x.booked ? `<span class="pill good">${esc(x.booked)}</span>` : '<span class="pill warn">家屬尚未預約</span>'}</div>`).join('')}</div>
+    <span class="muted">只有 36,000、52,000 方案有初次座談，不佔每月座談名額。家屬沒預約時，可以在「家屬與邀請碼」確認有沒有家屬綁定。</span></section>`;
+}
+
+/* ---------- 第 2 批：每週課表 ---------- */
+const WDN = ['一', '二', '三', '四', '五'];
+const blockName = (t) => (t < '12:00' ? '上午' : '下午'), blockRange = (t) => (t < '12:00' ? '09:00–12:00' : '14:00–17:00');
+// 週六日打開時，「本週」直接顯示下週（週一到週五才有課）
+const wsOff = (k) => { const d = new Date(Date.now() + 8 * 3600e3), dow = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - dow + 7 * (k + (dow >= 5 ? 1 : 0))); return d.toISOString().slice(0, 10); };
+async function loadSched() {
+  try { S.sched = await api('schedWeek', { ws: wsOff(S.schedOff || 0), tid: S.schedTid || '' }); } catch (e) { return fatal(e); }
+  if (S.staffTab === 'sched') renderSched();
+}
+/** 課表內容（老師、管理者、家屬共用）：RT 依上午／下午合併多床 */
+function schedDays(W, mode) {
+  return W.days.map((d) => {
+    const list = W.sessions.filter((x) => x.date === d.date), rows = [], rtg = {};
+    list.forEach((x) => {
+      if (x.flex && mode !== 'family') { const k = blockName(x.time) + '|' + x.tid; if (!rtg[k]) { rtg[k] = { t: x.time, tname: x.tname, items: [] }; rows.push({ rt: rtg[k] }); } rtg[k].items.push(x); return; }
+      rows.push({ x });
+    });
+    const tag = (x) => `${x.makeup ? ` <span class="pill">由 ${esc(md(x.makeup))} 順延</span>` : ''}${x.ov ? ' <span class="pill">本週調整</span>' : ''}${x.done ? ' <span class="pill good">✓ 已上課</span>' : ''}`;
+    return `<section class="card" style="gap:6px${d.hol ? ';background:var(--warn-soft)' : ''}"><div class="between"><h2 class="num" style="font-size:15px">${esc(md(d.date))}（${d.wd}）</h2>${d.hol ? `<span class="pill warn">${esc(d.hol)}・停課</span>` : ''}</div>
+      ${rows.length ? `<div class="list">${rows.map((r) => r.rt
+        ? `<div class="li" style="align-items:flex-start"><div><strong>呼吸治療 ${blockName(r.rt.t)}</strong> <span class="muted" style="font-size:12px">${blockRange(r.rt.t)} 彈性・${r.rt.items.length} 床</span>${W.isAdmin ? `<div class="muted" style="font-size:12.5px">${esc(r.rt.tname)}</div>` : ''}
+            <div style="font-size:13.5px">${r.rt.items.map((x) => esc(x.name) + ' <span class="muted">' + esc(x.bed) + '</span>' + tag(x)).join('<br>')}</div></div></div>`
+        : `<div class="li" style="align-items:flex-start"><span class="num" style="min-width:64px;font-weight:700">${r.x.tcm ? '10:30' : r.x.flex ? blockName(r.x.time) : esc(r.x.time)}</span><div style="flex:1">
+            <strong>${r.x.tcm ? '中醫（針灸、中藥）' : r.x.kind === '呼吸治療' ? '呼吸治療' : '復健治療'}</strong>${mode === 'family' ? (r.x.tname ? ' <span class="muted">' + esc(r.x.tname) + '</span>' : '') : ' ' + esc(r.x.name) + ' <span class="muted">' + esc(r.x.bed) + '</span>'}${W.isAdmin && r.x.tname && mode !== 'family' ? ' <span class="muted">・' + esc(r.x.tname) + '</span>' : ''}${tag(r.x)}
+            ${r.x.flex && mode === 'family' ? `<div class="muted" style="font-size:12px">${blockRange(r.x.time)} 之間，依病房狀況安排</div>` : ''}${r.x.tcm ? '<div class="muted" style="font-size:12px">10:30–11:30 會客時間</div>' : ''}</div></div>`).join('')}</div>` : `<span class="muted">${d.hol ? '國定假日不上課，課程已順延到本週其他天' : '沒有課'}</span>`}</section>`;
+  }).join('');
+}
+function renderSched() {
+  const W = S.sched, off = S.schedOff || 0;
+  const head = `<div class="top"><div><span class="muted">${W.isAdmin ? '管理者' : '老師'}</span><h1>每週課表</h1></div></div>
+    <div class="between" style="align-items:center"><button class="btn ghost sm" data-act="schedWeek" data-v="${off - 1}">‹ 上週</button><strong class="num">${esc(W.label)}${off === 0 ? '（本週）' : ''}</strong><button class="btn ghost sm" data-act="schedWeek" data-v="${off + 1}">下週 ›</button></div>
+    ${W.isAdmin ? `<select class="input" data-change="schedTid" aria-label="篩選老師"><option value="">全部老師</option>${W.teachers.map((t) => `<option value="${esc(t.id)}" ${t.id === S.schedTid ? 'selected' : ''}>${esc(t.name)}（${t.kind === '呼吸治療' ? 'RT' : 'PT/OT'}）</option>`).join('')}</select>` : ''}`;
+  const ed = W.asg.find((a) => a.aid === S.schedEdit);
+  const editor = ed ? (() => {
+    const rt = ed.kind === '呼吸治療', times = rt ? [['09:00', '上午 09–12'], ['14:00', '下午 14–17']] : W.times.map((t) => [t, t]);
+    return `<section class="card" id="schedBox" style="gap:8px;border:2px solid var(--pri)"><div class="between"><h2>調整：${esc(ed.name)}（${rt ? 'RT' : 'PT/OT'}）</h2><button class="link" data-act="schedEdit" data-id="">取消</button></div>
+      ${ed.week.map((x, i) => `<div class="grid2"><select class="input" id="sd-${i}">${WDN.map((w, d) => `<option value="${d}" ${d === x.d ? 'selected' : ''}>星期${w}</option>`).join('')}</select>
+        <select class="input num" id="st-${i}">${times.map(([v, l]) => `<option value="${v}" ${v === (rt ? (x.t < '12:00' ? '09:00' : '14:00') : x.t) ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`).join('')}
+      <label class="row" style="font-size:14px"><input type="radio" name="sscope" value="week" checked style="width:20px;height:20px"> 只改這一週（${esc(W.label)}）</label>
+      <label class="row" style="font-size:14px"><input type="radio" name="sscope" value="fixed" style="width:20px;height:20px"> 從這週起改固定課表</label>
+      ${ed.tcm && !rt ? '<span class="muted" style="font-size:12.5px">這位病人有中醫：一、三、五 10:30–11:30 不能排復健。</span>' : ''}
+      <p id="err" class="err" hidden></p><button class="btn sm" data-act="schedSave" data-id="${esc(ed.aid)}">儲存並通知家屬</button></section>`;
+  })() : '';
+  const asgList = W.asg.length ? `<section class="card" style="gap:6px"><h2>調整課表</h2><div class="list">${W.asg.map((a) => `<div class="li"><div><strong>${esc(a.name)}</strong> <span class="muted">${a.kind === '呼吸治療' ? 'RT' : 'PT/OT'}</span>${a.ov ? ' <span class="pill">本週已調整</span>' : ''}
+      <div class="muted" style="font-size:12.5px">固定：${esc(a.fixed.map((x) => WDN[x.d] + ' ' + (a.kind === '呼吸治療' ? blockName(x.t) : x.t)).join('、'))}</div></div><button class="btn ghost sm" data-act="schedEdit" data-id="${esc(a.aid)}">調整</button></div>`).join('')}</div>
+      <span class="muted">RT 只排上午或下午，時段內依病房狀況彈性安排，可多床同時；PT/OT 固定時間，會檢查老師與病人衝突。</span></section>` : '';
+  app.innerHTML = `<main>${head}${msgBox()}${editor}<button class="btn ghost sm" data-act="schedPdf">下載本週課表 PDF</button>${schedDays(W, 'staff')}${asgList}</main>${nav(staffTabs(S.staff), 'sched', 'staffTab')}`;
+}
+/* 課表 PDF：在手機上產生，不存雲端 */
+const PDF_LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+const loadJs = (src) => new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); });
+function schedSheetHtml(W, title, mode) {
+  const C = { rt: '#0E6E66', pt: '#3757A6', tcm: '#9A5B00' };
+  const cell = (x) => { const c = x.tcm ? C.tcm : x.flex ? C.rt : C.pt; return `<div style="border-left:4px solid ${c};background:#F7F9F9;padding:5px 7px;margin-bottom:5px">
+    <div style="font-weight:700;font-size:13px">${x.tcm ? '10:30–11:30' : x.flex ? blockName(x.time) + '（' + blockRange(x.time) + '）' : esc(x.time)}</div><div style="color:${c};font-size:11.5px;font-weight:700">${x.tcm ? '中醫' : x.flex ? '呼吸 RT' : '復健 PT/OT'}</div>
+    <div style="font-size:12.5px">${mode === 'family' ? esc(x.tname || '') : esc(x.name) + ' ' + esc(x.bed)}${mode !== 'family' && W.isAdmin && x.tname ? '・' + esc(x.tname) : ''}${x.makeup ? '（由 ' + esc(md(x.makeup)) + ' 順延）' : ''}</div></div>`; };
+  return `<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1C2B2A;padding-bottom:8px;margin-bottom:10px"><div><div style="font-size:12px;color:#555">萬華醫院 肺復原整合復健療程</div><div style="font-size:22px;font-weight:800">${esc(title)}</div></div><div style="font-size:15px;font-weight:700">${esc(W.label)}</div></div>
+    <table style="width:100%;border-collapse:collapse;table-layout:fixed"><tr>${W.days.map((d) => `<th style="border:1px solid #9AA7A5;background:${d.hol ? '#FCEFD6' : '#E6EEEC'};padding:6px;font-size:13px">${esc(md(d.date))}（${d.wd}）</th>`).join('')}</tr>
+    <tr>${W.days.map((d) => `<td style="border:1px solid #9AA7A5;vertical-align:top;padding:5px;height:330px">${d.hol ? `<div style="color:#9A5B00;font-weight:700;font-size:12px">${esc(d.hol)}・停課</div>` : ''}${W.sessions.filter((x) => x.date === d.date).map(cell).join('')}</td>`).join('')}</tr></table>
+    <div style="font-size:11.5px;color:#333;margin-top:8px">呼吸治療 RT：上午 09–12／下午 14–17 時段內依病房狀況彈性安排・復健 PT/OT：固定時間・中醫：一、三、五 10:30–11:30・週六日與國定假日停課</div>`;
+}
+async function exportSchedPdf(W, title, mode, file) {
+  await loadJs(PDF_LIBS[0]); await loadJs(PDF_LIBS[1]);
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:-20000px;top:0;width:1120px;background:#fff;color:#1C2B2A;padding:24px 28px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  box.innerHTML = schedSheetHtml(W, title, mode); document.body.appendChild(box);
+  const canvas = await window.html2canvas(box, { scale: 2, backgroundColor: '#ffffff', logging: false }); box.remove();
+  const pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+  let w = 281, h = canvas.height * w / canvas.width; if (h > 194) { h = 194; w = canvas.width * h / canvas.height; }
+  pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (297 - w) / 2, 8, w, h);
+  const blob = pdf.output('blob'), f = new File([blob], file, { type: 'application/pdf' });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: file }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; document.body.appendChild(a); a.click(); a.remove();
+}
+/* 家屬首頁：本週課表 */
+function famSchedCard() {
+  const W = S.famSched;
+  if (!W || W.pid !== S.pid) { if (!S.famSchedLoading) { S.famSchedLoading = true; api('schedWeek', { patientId: S.pid, ws: wsOff(S.famOff || 0) }).then((r) => { S.famSched = Object.assign(r, { pid: S.pid }); S.famSchedLoading = false; if (S.mode === 'family' && S.tab === 'home') renderFamily(); }).catch(() => { S.famSchedLoading = false; }); } return ''; }
+  const off = S.famOff || 0;
+  return `<section class="card" style="gap:8px"><div class="between" style="align-items:center"><h2 style="font-size:15px">${off === 0 ? '本週課表' : off > 0 ? '下週課表' : '上週課表'}</h2><span class="row" style="gap:4px"><button class="link" data-act="famWeek" data-v="${off - 1}" aria-label="上一週">‹</button><span class="num muted">${esc(W.label)}</span><button class="link" data-act="famWeek" data-v="${off + 1}" aria-label="下一週">›</button></span></div>
+    ${W.days.map((d) => { const l = W.sessions.filter((x) => x.date === d.date); return `<div class="between" style="align-items:flex-start;border-top:1px solid #EEF2F3;padding-top:6px"><span class="num" style="min-width:76px">${esc(md(d.date))}（${d.wd}）</span><span style="flex:1;font-size:13.5px;text-align:right">${d.hol ? `<span class="pill warn">${esc(d.hol)}停課</span>` : l.length ? l.map((x) => `${x.tcm ? '10:30 中醫' : x.flex ? blockName(x.time) + ' 呼吸治療' : esc(x.time) + ' 復健治療'}${x.makeup ? '（順延）' : ''}${x.done ? ' ✓' : ''}`).join('<br>') : '<span class="muted">—</span>'}</span></div>`; }).join('')}
+    <span class="muted" style="font-size:12px">呼吸治療在上午 09–12 或下午 14–17 之間，依病房狀況安排；國定假日的課會順延到同一週其他天。</span>
+    <button class="btn ghost sm" data-act="famSchedPdf">下載課表 PDF</button></section>`;
+}
+
+/* ---------- 共用 ---------- */
+function nav(items, cur, key) {
+  return `<nav class="tabs" aria-label="主選單"><div class="in">${items.map(([v, label, icon]) =>
+    `<button class="${v === cur ? 'on' : ''}" ${v === cur ? 'aria-current="page"' : ''} data-act="${key}" data-v="${v}">${ic(icon)}${label}</button>`).join('')}</div></nav>`;
+}
+
+const ACTIONS = {
+  reload: () => location.reload(),
+  tab: (el) => { S.tab = el.dataset.v; S.meetPick = null; S.meetCancel = null; renderFamily(); window.scrollTo(0, 0); if (S.tab === 'meet') loadMeet(); },
+  pickSlot: (el) => { S.meetPick = { date: el.dataset.date, time: el.dataset.time, dow: el.dataset.dow }; renderFamily(); const t = document.getElementById('topic'); if (t) t.focus(); },
+  bookMeet: (el) => withBusy(el, async () => {
+    const r = await api('bookMeeting', { patientId: S.pid, date: S.meetPick.date, time: S.meetPick.time, topic: (document.getElementById('topic') || {}).value || '' });
+    S.meetPick = null;
+    S.data = await api('patient', { patientId: S.pid });
+    await loadMeet();
+    window.scrollTo(0, 0);
+  }),
+  cancelMeet: (el) => {
+    if (S.meetCancel !== el.dataset.id) { S.meetCancel = el.dataset.id; renderFamily(); return; }
+    return withBusy(el, async () => {
+      await api('cancelMeeting', { id: el.dataset.id });
+      S.meetCancel = null;
+      S.data = await api('patient', { patientId: S.pid });
+      await loadMeet();
+    });
+  },
+  staffTab: (el) => { S.staffTab = el.dataset.v; S.view = 'list'; S.msg = ''; S.rcpt = null; S.sched = null; S.schedEdit = null; S.acctPid = null; S.acctP = null; if (S.staffTab === 'progress') S.prog = null; if (S.staffTab === 'intake') S.intake = null; if (S.staffTab === 'acct') S.acct = null; renderStaff(); window.scrollTo(0, 0); },
+  openProgress: (el) => openProgress(el.dataset.id),
+  openEval: (el) => openEval(el.dataset.id, el.dataset.k),
+  famOpen: (el) => openFam(el.dataset.id, el.dataset.from || 'intake'),
+  famBack: async () => {
+    S.view = S.famFrom === 'progress' ? 'progressDetail' : 'list'; S.msg = '';
+    if (S.famFrom === 'progress') { S.data = await api('patient', { patientId: S.pid }); renderProgressDetail(); } else { S.intake = await api('intakeHome'); renderIntake(); }
+    window.scrollTo(0, 0);
+  },
+  famCopyCode: () => copyText(S.fam.code, '已複製邀請碼'),
+  famCopyText: () => copyText(famInviteText(S.fam), '已複製邀請訊息'),
+  famShare: async () => {
+    const text = famInviteText(S.fam);
+    try { if (window.liff && liff.isApiAvailable && liff.isApiAvailable('shareTargetPicker')) { const r = await liff.shareTargetPicker([{ type: 'text', text }]); if (r) { S.msg = '已傳送邀請訊息。'; renderFam(); } return; } } catch (e) { /* 改用複製 */ }
+    copyText(text, '這裡無法直接分享，已複製邀請訊息，請貼到 LINE 給主要家屬');
+  },
+  famCard: (el) => withBusy(el, async () => {
+    const qr = S.famQr || await qrData(famLink(S.fam.code));
+    const r = await api('famCard', { patientId: S.fam.pid, qr });
+    S.msg = '邀請卡已產生：' + r.name; renderFam();
+    if (window.liff && liff.openWindow) liff.openWindow({ url: r.url, external: true }); else window.open(r.url, '_blank');
+  }),
+  famRegen: (el) => {
+    if (!S.famRegen) { S.famRegen = true; renderFam(); return; }
+    return withBusy(el, async () => { const r = await api('famRegen', { patientId: S.fam.pid }); S.famRegen = false; S.msg = `已產生新邀請碼 ${r.code}，有效至 ${md(r.until)}；舊碼已作廢。`; await openFam(S.fam.pid, S.famFrom); });
+  },
+  famToggle: (el) => withBusy(el, async () => { const r = await api('famToggle', { patientId: S.fam.pid, uid: el.dataset.uid }); S.msg = r.active ? `已恢復 ${r.name}。` : `已停用 ${r.name}：馬上看不到資料。`; S.fam = await api('famList', { patientId: S.fam.pid }); renderFam(); }),
+  schedWeek: (el) => { S.schedOff = Number(el.dataset.v); S.schedEdit = null; S.msg = ''; S.sched = null; renderStaff(); },
+  schedEdit: (el) => { S.schedEdit = el.dataset.id || null; S.msg = ''; renderSched(); const b = document.getElementById('schedBox'); if (b) b.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0); },
+  schedSave: (el) => withBusy(el, async () => {
+    const a = S.sched.asg.find((x) => x.aid === el.dataset.id), slots = a.week.map((_, i) => ({ d: Number(document.getElementById('sd-' + i).value), t: document.getElementById('st-' + i).value }));
+    const r = await api('schedSave', { aid: a.aid, ws: S.sched.ws, mode: document.querySelector('input[name="sscope"]:checked').value, slots });
+    S.msg = r.msg + (r.families ? `已通知 ${r.families} 位家屬。` : ''); S.schedEdit = null;
+    S.sched = await api('schedWeek', { ws: S.sched.ws, tid: S.schedTid || '' }); renderSched(); window.scrollTo(0, 0);
+  }),
+  schedPdf: (el) => withBusy(el, async () => { const W = S.sched, t = W.isAdmin ? (S.schedTid ? (W.teachers.find((x) => x.id === S.schedTid) || {}).name + ' 課表' : '全部老師課表') : S.staff.name + ' 課表'; await exportSchedPdf(W, t, 'staff', `課表_${t}_${W.ws}.pdf`); }),
+  famWeek: (el) => { S.famOff = Number(el.dataset.v); S.famSched = null; renderFamily(); },
+  famSchedPdf: (el) => withBusy(el, async () => { const W = S.famSched; await exportSchedPdf(W, S.data.patient.name + ' 的課表', 'family', `課表_${S.data.patient.name}_${W.ws}.pdf`); }),
+  goAcct: () => { S.staffTab = 'acct'; S.acct = null; S.acctPid = null; S.msg = ''; renderStaff(); window.scrollTo(0, 0); },
+  feeOpen: (el) => withBusy(el, async () => {
+    const id = el.dataset.id, g = (k) => { const x = document.getElementById(`${k}-${id}`); return x ? (x.type === 'checkbox' ? x.checked : x.value.trim()) : ''; };
+    const r = await api('feeOpen', { patientId: id, group: g('og'), plan: g('op'), special: g('osp'), per: g('oper'), rt: g('ort'), pt: g('opt'), groupReason: g('ogr') });
+    S.msg = r.control ? `${r.name} 列為 C 組對照，不收費、不派案。` : `已開單：${r.name}（${r.no}，NT$ ${money(r.amount)}）。請到「帳務」列印單據、家屬簽名後按「通知繳費」。`;
+    S.intake = await api('intakeHome'); renderIntake(); window.scrollTo(0, 0);
+  }),
+  acctView: (el) => { S.acctView = el.dataset.v; S.rcpt = null; S.msg = ''; renderAcct(); window.scrollTo(0, 0); },
+  acctMonth: (el) => withBusy(el, async () => { await loadAcct(el.dataset.v); }),
+  todoJump: (el) => { const b = document.getElementById('todo' + el.dataset.v); if (b) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); },
+  acctOpen: (el) => withBusy(el, async () => { S.acctPid = el.dataset.id; S.rcpt = null; S.msg = ''; S.acctP = await api('acctPatient', { patientId: el.dataset.id }); renderAcct(); window.scrollTo(0, 0); }),
+  acctBack: () => { S.acctPid = null; S.acctP = null; S.rcpt = null; S.msg = ''; renderAcct(); window.scrollTo(0, 0); },
+  feeDocs: (el) => withBusy(el, async () => { const r = await api('feeDocs', { no: el.dataset.no }); S.msg = '單據已產生：' + r.name; if (window.liff && liff.openWindow) liff.openWindow({ url: r.url, external: true }); else window.open(r.url, '_blank'); }),
+  feeNotify: (el) => withBusy(el, async () => { const r = await api('feeNotify', { no: el.dataset.no }); S.msg = r.families ? `已推播繳費通知給 ${r.families} 位家屬（期限 ${md(r.due)}）。` : '這位病人還沒有家屬綁定，沒有發出通知；請當面或電話告知家屬。'; await acctRefresh(); }),
+  feeConfirm: (el) => withBusy(el, async () => { const r = await api('feeConfirm', { no: el.dataset.no }); S.msg = r.opened ? `已確認入帳，${r.name} 正式開案（剩 ${r.remaining} 堂），已通知老師與家屬。` : `已確認入帳，${r.name} 加入下一期（剩 ${r.remaining} 堂），已通知負責老師可以繼續療程。`; await acctRefresh(); }),
+  feeReject: (el) => {
+    if (S.rejNo !== el.dataset.no) { S.rejNo = el.dataset.no; renderAcct(); return; }
+    return withBusy(el, async () => { await api('feeReject', { no: el.dataset.no, reason: (document.getElementById('rejWhy').value || '').trim() }); S.rejNo = null; S.msg = '已退回並通知家屬補件。'; await acctRefresh(); });
+  },
+  rcptView: (el) => withBusy(el, async () => { const r = await api('receipt', { no: el.dataset.no }); S.rcpt = { name: el.dataset.name, image: r.image }; renderAcct(); }),
+  rcptClose: () => { S.rcpt = null; renderAcct(); },
+  renewCreate: (el) => withBusy(el, async () => { const r = await api('renewCreate', { patientId: el.dataset.id, plan: document.getElementById('rn-' + el.dataset.id).value }); S.msg = `已開 ${r.name} 第 ${r.period} 期續案費用單（${r.no}），列在 ① 待通知繳費。`; await acctRefresh(); }),
+  renewDecline: (el) => withBusy(el, async () => { const r = await api('renewDecline', { patientId: el.dataset.id }); S.msg = `${r.name}：本期結束後不續案（之後記得辦理結案）。`; await acctRefresh(); }),
+  acctCsv: () => {
+    const M = S.acct.month, q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const lines = [['入帳日', '類別', '期別', '病人', '方案', '方式', '後五碼', '單號', '金額'].map(q).join(',')].concat(M.ins.map((x) => [x.paid, x.kind, x.period, x.name, x.plan, x.way || '櫃檯繳費', x.last5, x.no, x.amount].map(q).join(',')));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv' })); a.download = `肺復原帳務_${M.m}.csv`; document.body.appendChild(a); a.click(); a.remove();
+  },
+  payWay: (el) => { S.payWay = el.dataset.v; renderFamily(); const b = document.getElementById('payBox'); if (b) b.scrollIntoView({ block: 'start' }); },
+  feeReport: (el) => withBusy(el, async () => {
+    const way = S.payWay || '匯款', l5 = document.getElementById('last5');
+    if (!S.rcptImg) throw new Error('請拍下或選擇收據照片');
+    await api('feeReport', { patientId: S.pid, way, last5: l5 ? l5.value.trim() : '', image: S.rcptImg });
+    S.rcptImg = null; S.payWay = null; S.data = await api('patient', { patientId: S.pid }); renderFamily(); window.scrollTo(0, 0);
+  }),
+  backEval: () => backFromEval(),
+  evalVent: (el) => { S.evalVent = el.dataset.v; renderEval(); },
+  submitEval: (el) => withBusy(el, async () => {
+    const F = S.evalForm, v = (id) => { const x = document.getElementById(id); return x ? x.value.trim() : ''; };
+    const b = { patientId: F.patient.id, kind: F.kind, excl: [...document.querySelectorAll('#excl .chip.on')].map((x) => x.textContent), goal: v('goal'), nis: document.getElementById('nis').checked };
+    if (F.kind === 'RT') Object.assign(b, { vent: S.evalVent || F.patient.vent, e: v('ge'), v: v('gv'), m: v('gm'), temp: v('temp'), hr: v('hr'), sbp: v('sbp'), rsbi: v('rsbi'), fio2: v('fio2'), peep: v('peep'),
+      spo2: v('spo2e'), pimax: v('pimax'), pemax: v('pemax'), stage: v('stagee'), cough: (document.querySelector('#cough .chip.on') || {}).textContent || '' });
+    else Object.assign(b, { alert: v('alert'), ims: v('ims'), mmt: [...document.querySelectorAll('.mmt')].map((x) => x.value) });
+    const r = await api('evalSubmit', b);
+    S.msg = r.both ? `${r.name} 的呼吸評估與復健評估都完成了，系統建議${r.suggest.group === '待討論' ? '需團隊討論' : GROUP_LABEL[r.suggest.group]}。下一步：向主治醫師報告並確認分組。`
+      : `已送出 ${r.name} 的${r.label}，計入本週實作 1 次；等另一份評估完成。`;
+    backFromEval();
+  }),
+  toggleAdd: () => { S.addOpen = !S.addOpen; S.msg = ''; renderIntake(); const b = document.getElementById('addBox'); if (b) b.scrollIntoView({ block: 'start' }); },
+  addIntake: (el) => withBusy(el, async () => {
+    const v = (id) => document.getElementById(id).value.trim();
+    const r = await api('intakeCreate', { name: v('nname'), age: v('nage'), sex: v('nsex'), mrn: v('nmrn'), ward: v('nward'), bed: v('nbed'), admit: v('nadmit'), intakeAt: v('nintake'),
+      doctor: v('ndoc'), fam: v('nfam'), vent: v('nvent'), smoke: v('nsmoke'), care: v('ncare'), dx: v('ndx'), rt: v('nrt'), pt: v('npt') });
+    S.addOpen = false;
+    S.msg = `已新增收案：${r.name}（${r.id}），家屬邀請碼 ${r.code}。評估期限 ${mdhm(r.due)}。`;
+    S.intake = await api('intakeHome'); renderIntake(); window.scrollTo(0, 0);
+  }),
+  assignEval: (el) => withBusy(el, async () => {
+    const id = el.dataset.id, g = (k) => { const x = document.getElementById(`as${k}-${id}`); return x ? x.value : ''; };
+    await api('intakeAssign', { patientId: id, rt: g('RT'), pt: g('PT') });
+    S.msg = '已儲存分案，評估老師打開小幫手就會看到（不另外推播）。';
+    S.intake = await api('intakeHome'); renderIntake(); window.scrollTo(0, 0);
+  }),
+  nisMark: (el) => withBusy(el, async () => {
+    await api('nisMark', { patientId: el.dataset.id, kind: el.dataset.k });
+    S.msg = '已標記登錄 NIS。'; S.intake = await api('intakeHome'); renderIntake();
+  }),
+  docConfirm: (el) => withBusy(el, async () => {
+    const id = el.dataset.id, g = (k) => document.getElementById(`${k}-${id}`).value.trim();
+    const r = await api('docConfirm', { patientId: id, doctor: g('dby'), group: g('dg'), date: g('dd'), goal: g('dgoal'), note: g('dnote') });
+    S.msg = `${r.name}：主治醫師確認為${r.label}。`;
+    S.intake = await api('intakeHome'); renderIntake(); window.scrollTo(0, 0);
+  }),
+  groupAdjust: (el) => withBusy(el, async () => {
+    const box = document.getElementById('gerr');
+    try {
+      const r = await api('groupAdjust', { patientId: S.pid, group: document.getElementById('agrp').value, reason: document.getElementById('awhy').value.trim() });
+      S.data = await api('patient', { patientId: S.pid }); S.prog = await api('adminProgress');
+      renderProgressDetail(); document.getElementById('groupBox').scrollIntoView({ block: 'center' });
+      void r;
+    } catch (e) { box.textContent = e.message; box.hidden = false; }
+  }),
+  backProgress: () => { S.view = 'list'; S.prog = null; renderStaff(); window.scrollTo(0, 0); },
+  progFilter: (el) => { S.progFilter = el.dataset.v; renderAdminProgress(); },
+  closePick: (el) => { S.closePick = el.dataset.v; S.closeConfirm = false; const keep = { d: document.getElementById('cdate').value, n: document.getElementById('cnote').value }; renderProgressDetail(); document.getElementById('cdate').value = keep.d; document.getElementById('cnote').value = keep.n; document.getElementById('closeBox').scrollIntoView({ block: 'center' }); },
+  closeCase: (el) => {
+    if (!S.closePick) return toastErr(new Error('請先選擇結案原因'));
+    const date = document.getElementById('cdate').value, note = document.getElementById('cnote').value.trim();
+    if (!S.closeConfirm) { S.closeConfirm = true; renderProgressDetail(); document.getElementById('cdate').value = date; document.getElementById('cnote').value = note; document.getElementById('closeBox').scrollIntoView({ block: 'center' }); return; }
+    return withBusy(el, async () => {
+      await api('closeCase', { patientId: S.pid, reason: S.closePick, date, note });
+      S.prog = await api('adminProgress');
+      S.data = await api('patient', { patientId: S.pid });
+      S.closePick = null; S.closeConfirm = false;
+      renderProgressDetail(); window.scrollTo(0, 0);
+    });
+  },
+  toStaff: () => { S.mode = 'staff'; loadStaff(); },
+  toFamily: () => { S.mode = 'family'; S.tab = 'home'; S.pid = S.me.patients[0].id; S.data = null; loadPatient(); },
+  openCase: (el) => openCase(el.dataset.id),
+  backList: () => loadStaff(),
+  chip: (el) => { el.classList.toggle('on'); el.setAttribute('aria-pressed', el.classList.contains('on')); },
+  seg: (el) => { el.parentNode.querySelectorAll('.chip').forEach((b) => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }); el.classList.add('on'); el.setAttribute('aria-pressed', 'true'); },
+  bind: (el) => withBusy(el, async () => {
+    const code = document.getElementById('code').value.trim();
+    if (!code) throw new Error('請輸入邀請碼');
+    const r = await api('bind', { code, relation: document.getElementById('rel').value.trim() });
+    S.me = await api('me');
+    S.mode = r.type === 'family' ? 'family' : 'staff';
+    if (r.type === 'family') { S.pid = S.me.patients[S.me.patients.length - 1].id; return loadPatient(); }
+    loadStaff();
+  }),
+  send: (el) => withBusy(el, async () => {
+    const box = document.getElementById('msg');
+    const text = box.value.trim();
+    if (!text) return;
+    await api('postMessage', { patientId: S.pid, text, as: el.dataset.as });
+    S.data = await api('patient', { patientId: S.pid });
+    S.mode === 'staff' ? renderCase() : renderFamily();
+    if (S.mode === 'staff') { const det = document.querySelector('details'); if (det) det.open = true; }
+  }),
+  reportPay: (el) => withBusy(el, async () => {
+    const v = document.getElementById('last5').value.trim();
+    if (!/^\d{5}$/.test(v)) throw new Error('請輸入 5 位數字');
+    await api('reportPayment', { patientId: S.pid, last5: v });
+    S.data = await api('patient', { patientId: S.pid });
+    renderFamily();
+  }),
+  submitLog: (el) => withBusy(el, async () => {
+    const items = [...document.querySelectorAll('#items .chip.on')].map((b) => b.textContent);
+    if (!items.length) throw new Error('請至少選一個訓練項目');
+    const coop = (document.querySelector('#coop .chip.on') || {}).textContent || '';
+    const remindBox = document.getElementById('remind');
+    const r = await api('submitLog', {
+      patientId: S.pid, items, coop,
+      spo2: document.getElementById('spo2').value.trim(),
+      hr: document.getElementById('hr').value.trim(),
+      sbt: document.getElementById('sbt').value.trim(),
+      stage: document.getElementById('stage').value,
+      note: document.getElementById('note').value.trim(),
+      remind: remindBox ? remindBox.checked : false
+    });
+    S.result = r;
+    S.data = await api('patient', { patientId: S.pid });
+    renderCase();
+    window.scrollTo(0, 0);
+  })
+};
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  e.preventDefault();
+  ACTIONS[el.dataset.act] && ACTIONS[el.dataset.act](el);
+});
+document.addEventListener('change', (e) => {
+  if (e.target.dataset.change === 'pick') { S.pid = e.target.value; S.tab = 'home'; loadPatient(); }
+  if (e.target.dataset.change === 'rcpt') { const f = e.target.files && e.target.files[0]; if (!f) return; if (!/^image\//.test(f.type)) { toastErr(new Error('請選擇照片檔')); return; }
+    shrinkImage(f).then((u) => { S.rcptImg = u; renderFamily(); const b = document.getElementById('payBox'); if (b) b.scrollIntoView({ block: 'start' }); }).catch(() => toastErr(new Error('照片讀取失敗，請再試一次'))); }
+  if (e.target.dataset.change === 'schedTid') { S.schedTid = e.target.value; S.schedEdit = null; S.sched = null; renderStaff(); return; }
+  if (e.target.dataset.change === 'imsChg') { const t = document.getElementById('imsStage'); if (t) t.textContent = e.target.value === '' ? 'STAGE —' : 'STAGE ' + imsStage(e.target.value); }
+  if (e.target.dataset.change === 'mmtChg') { const t = document.getElementById('mmtTot'); if (t) t.textContent = '總分 ' + [...document.querySelectorAll('.mmt')].reduce((n, x) => n + mmtNum(x.value), 0) + '/50'; }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.id === 'msg') { e.preventDefault(); const b = document.querySelector('[data-act="send"]'); if (b) b.click(); }
+});
+
+start();
+</script>
+</body>
+</html>
